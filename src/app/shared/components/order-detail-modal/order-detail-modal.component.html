@@ -1,0 +1,150 @@
+<!-- Main Wrapper -->
+<div class="stitch-detail-wrapper" *ngIf="order">
+  <!-- TopAppBar -->
+  <header class="detail-header">
+    <div class="header-left">
+      <i class="pi pi-receipt header-icon text-2xl"></i>
+      <h1 class="header-title">Detalle de Orden #{{ order.orderNumber }}</h1>
+    </div>
+    <button (click)="close()" class="close-btn">
+      <i class="pi pi-times text-xl"></i>
+    </button>
+  </header>
+
+  <!-- Scrollable Content Shell -->
+  <div class="content-shell">
+    <!-- Patient & Status Section (Bento Style) -->
+    <div class="bento-grid">
+      
+      <!-- Patient Card -->
+      <div class="patient-card">
+        <div class="section-badge">Información del Paciente</div>
+        
+        <ng-container *ngIf="order.patient; else noPatient">
+          <div class="patient-info">
+            <div class="avatar-circle">
+              <i class="pi pi-user text-xl"></i>
+            </div>
+            <div class="patient-details">
+              <p class="patient-name">{{ order.patient.firstName }} {{ order.patient.lastName }}</p>
+              <div class="patient-meta-list">
+                <div class="meta-item" *ngIf="order.patient.documentNumber">
+                  <i class="pi pi-id-card meta-icon"></i>
+                  <span>{{ order.patient.documentNumber }}</span>
+                </div>
+                <div class="meta-item" *ngIf="order.patient.phone">
+                  <i class="pi pi-phone meta-icon"></i>
+                  <span>{{ order.patient.phone }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+        <ng-template #noPatient>
+          <div class="no-data">Información de paciente no disponible</div>
+        </ng-template>
+      </div>
+
+      <!-- Status Card -->
+      <div class="status-card">
+        <div class="section-badge">Estados Actuales</div>
+        <div class="status-list">
+          <div class="status-item">
+            <span class="status-label">Pago:</span>
+            <span class="status-chip chip-payment-{{ order.paymentStatus }}">
+              {{ getPaymentLabel(order.paymentStatus) }}
+            </span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Proceso:</span>
+            <span class="status-chip chip-order-{{ order.status }}">
+              {{ getStatusLabel(order.status) }}
+            </span>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="financial-card">
+      <div class="financial-grid" [ngStyle]="{'grid-template-columns': order.discountAmount > 0 ? 'repeat(4, 1fr)' : 'repeat(3, 1fr)'}">
+        <div class="finance-block">
+          <p class="finance-label">Subtotal</p>
+          <p class="finance-value total">L {{ order.totalAmount | number:'1.2-2' }}</p>
+        </div>
+        
+        <div class="finance-block" *ngIf="order.discountAmount > 0">
+          <p class="finance-label text-info">Descuento</p>
+          <p class="finance-value text-info">-L {{ order.discountAmount | number:'1.2-2' }}</p>
+        </div>
+
+        <div class="finance-block">
+          <p class="finance-label">Monto Pagado</p>
+          <p class="finance-value paid">L {{ order.amountPaid || 0 | number:'1.2-2' }}</p>
+        </div>
+        
+        <div class="finance-block border-left">
+          <p class="finance-label text-error">Saldo Pendiente</p>
+          <p class="finance-value pending">L {{ getRemainingAmount() | number:'1.2-2' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exams Table Section -->
+    <div class="exams-section">
+      <h2 class="section-title">Análisis y Exámenes</h2>
+      
+      <div class="table-container">
+        <table class="exams-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Examen</th>
+              <th class="text-right">Precio</th>
+            </tr>
+          </thead>
+          <tbody *ngIf="order.orderExams?.length; else noExams">
+            <tr *ngFor="let exam of order.orderExams">
+              <td class="code-col">{{ exam.examType?.code || '—' }}</td>
+              <td class="name-col">
+                <div class="exam-info">
+                  <span class="exam-name">{{ exam.examType?.name || '—' }}</span>
+                  <span class="exam-desc" *ngIf="exam.examType?.description">{{ exam.examType?.description }}</span>
+                </div>
+              </td>
+              <td class="price-col">L {{ exam.price | number:'1.2-2' }}</td>
+            </tr>
+          </tbody>
+          <ng-template #noExams>
+             <tr>
+              <td class="no-data-cell" colspan="3">No hay exámenes registrados.</td>
+             </tr>
+          </ng-template>
+        </table>
+      </div>
+    </div>
+
+    <!-- Observations Card if available -->
+    <div class="observations-card" *ngIf="order.observations">
+      <div class="section-badge">Observaciones</div>
+      <p class="observations-text">{{ order.observations }}</p>
+    </div>
+  </div>
+
+  <!-- Footer Actions -->
+  <footer class="detail-footer">
+    <button class="btn-close" (click)="close()">
+      Cerrar
+    </button>
+  </footer>
+</div>
+
+<!-- Loading Skeleton -->
+<div *ngIf="loading" class="skeleton-wrapper">
+  <div class="skeleton-bento">
+    <p-skeleton width="100%" height="150px" styleClass="sk-patient"></p-skeleton>
+    <p-skeleton width="100%" height="150px" styleClass="sk-status"></p-skeleton>
+  </div>
+  <p-skeleton width="100%" height="120px" styleClass="sk-financial"></p-skeleton>
+  <p-skeleton width="100%" height="250px" styleClass="sk-table"></p-skeleton>
+</div>

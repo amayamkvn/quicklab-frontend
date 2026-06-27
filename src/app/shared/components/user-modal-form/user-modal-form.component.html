@@ -1,0 +1,72 @@
+<p-toast></p-toast>
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="modal-form">
+
+    <!-- Información Personal -->
+    <div class="form-section-title">Información Personal</div>
+
+    <div class="form-field">
+        <label for="firstName">Nombre(s) <span class="required">*</span></label>
+        <input pInputText id="firstName" formControlName="firstName" />
+        <small class="error" *ngIf="userForm.get('firstName')?.invalid && userForm.get('firstName')?.touched">
+            El nombre es requerido.
+        </small>
+    </div>
+
+    <div class="form-field">
+        <label for="lastName">Apellidos <span class="required">*</span></label>
+        <input pInputText id="lastName" formControlName="lastName" />
+        <small class="error" *ngIf="userForm.get('lastName')?.invalid && userForm.get('lastName')?.touched">
+            El apellido es requerido.
+        </small>
+    </div>
+
+    <div class="form-field">
+        <label for="email">Email <span class="required">*</span></label>
+        <input pInputText id="email" formControlName="email" type="email" />
+        <small class="error" *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+            Email válido requerido.
+        </small>
+    </div>
+
+    <div class="form-field">
+        <label for="phone">Teléfono</label>
+        <input pInputText id="phone" formControlName="phone" />
+    </div>
+
+    <!-- Seguridad y Rol -->
+    <div class="form-section-title">Seguridad y Rol</div>
+
+    <div class="form-field">
+        <label for="roleId">Rol <span class="required">*</span></label>
+        <p-dropdown id="roleId" [options]="roles" formControlName="roleId" placeholder="Seleccione" styleClass="w-full" appendTo="body"></p-dropdown>
+        <small class="error" *ngIf="userForm.get('roleId')?.invalid && userForm.get('roleId')?.touched">
+            El rol es requerido.
+        </small>
+    </div>
+
+    <div class="form-field">
+        <label for="password">Contraseña <span class="required" *ngIf="!isEditMode">*</span> <span *ngIf="isEditMode" class="text-500">(Opcional)</span></label>
+        <p-password id="password" formControlName="password" [toggleMask]="true" [feedback]="false" styleClass="w-full" appendTo="body"></p-password>
+        <small class="error" *ngIf="userForm.get('password')?.invalid && userForm.get('password')?.touched">
+            La contraseña es requerida (min 6 caracteres).
+        </small>
+    </div>
+
+    <div class="form-field">
+        <label for="licenseNumber">Cédula Profesional</label>
+        <input pInputText id="licenseNumber" formControlName="licenseNumber"
+            placeholder="Solo médicos/técnicos" />
+    </div>
+
+    <div class="form-field flex align-items-center gap-2 mt-2">
+        <p-checkbox id="isActive" formControlName="isActive" [binary]="true"></p-checkbox>
+        <label for="isActive">Usuario Activo</label>
+    </div>
+
+    <!-- Botones -->
+    <div class="form-actions">
+        <button pButton type="button" label="Cancelar" class="p-button-outlined p-button-secondary"
+            (click)="onCancel()"></button>
+        <button pButton type="submit" label="Guardar Usuario" [loading]="loading" class="p-button-primary"></button>
+    </div>
+</form>

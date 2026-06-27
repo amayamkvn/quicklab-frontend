@@ -1,0 +1,117 @@
+<div class="page-container" style="padding-top: 190px;">
+  <p-confirmDialog></p-confirmDialog>
+
+  <app-page-header title="Catálogos"
+      subtitle="Gestión de categorías y tipos de exámenes disponibles">
+  </app-page-header>
+
+  <!-- Catalog Management Tray Container -->
+  <main class="tray-wrapper">
+    <!-- Tabs + Action Button (same row) -->
+    <div class="tray-top-content">
+      <nav class="tray-tabs" style="align-items: center;">
+        <button class="tray-tab" 
+                [class.active]="activeTab === 'exams'" 
+                (click)="activeTab = 'exams'">
+          <i class="pi pi-align-left text-lg"></i>
+          Exámenes
+        </button>
+        <button class="tray-tab" 
+                [class.active]="activeTab === 'categories'" 
+                (click)="activeTab = 'categories'">
+          <i class="pi pi-th-large text-lg"></i>
+          Categorías
+        </button>
+        <button class="tray-tab" 
+                [class.active]="activeTab === 'promotions'" 
+                (click)="activeTab = 'promotions'">
+          <i class="pi pi-tag text-lg"></i>
+          Descuentos
+        </button>
+
+        <!-- Spacer -->
+        <span class="tray-spacer"></span>
+
+        <!-- Search inputs per tab -->
+        <span *ngIf="activeTab === 'exams'" class="p-input-icon-left" style="width: 260px; margin-right: 1rem;">
+          <i class="pi pi-search"></i>
+          <input pInputText type="text" (input)="onExamFilter($any($event.target).value)"
+                 placeholder="Nombre de examen..." class="w-full" />
+        </span>
+        <span *ngIf="activeTab === 'categories'" class="p-input-icon-left" style="width: 260px; margin-right: 1rem;">
+          <i class="pi pi-search"></i>
+          <input pInputText type="text" (input)="onCategoryFilter($any($event.target).value)"
+                 placeholder="Nombre de categoría..." class="w-full" />
+        </span>
+        <span *ngIf="activeTab === 'promotions'" class="p-input-icon-left" style="width: 260px; margin-right: 1rem;">
+          <i class="pi pi-search"></i>
+          <input pInputText type="text" (input)="onPromotionFilter($any($event.target).value)"
+                 placeholder="Descuento..." class="w-full" />
+        </span>
+
+        <!-- Primary Action Button -->
+        <button *ngIf="activeTab === 'exams'" class="btn-primary" (click)="createExamType()">
+          <i class="pi pi-plus"></i>
+          <span>Nuevo Examen</span>
+        </button>
+        <button *ngIf="activeTab === 'categories'" class="btn-primary" (click)="openNewCategory()">
+          <i class="pi pi-plus"></i>
+          <span>Nueva Categoría</span>
+        </button>
+        <button *ngIf="activeTab === 'promotions'" class="btn-primary" (click)="openNewPromotion()">
+          <i class="pi pi-plus"></i>
+          <span>Nuevo Descuento</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Data Table Section -->
+    <div class="table-container">
+      <ng-container *ngIf="activeTab === 'exams'">
+        <app-data-table 
+            [data]="examTypes" 
+            [cols]="examCols" 
+            [lazy]="true" 
+            [loading]="loadingExams"
+            [totalRecords]="totalExams" 
+            [rows]="pageSize" 
+            [actions]="examActions"
+            [hideSearch]="true"
+            stateKey="catalog-exams-table"
+            (onLazyLoad)="onPageChange($event)" 
+            (onAction)="onExamAction($event)">
+        </app-data-table>
+      </ng-container>
+
+      <ng-container *ngIf="activeTab === 'categories'">
+        <app-data-table 
+            [data]="categories" 
+            [cols]="categoryCols" 
+            [loading]="loadingCategories" 
+            [lazy]="false"
+            [paginator]="true" 
+            [rows]="10" 
+            stateKey="catalog-categories-table"
+            [hideSearch]="true"
+            [actions]="categoryActions" 
+            (onAction)="onCategoryAction($event)">
+        </app-data-table>
+      </ng-container>
+
+      <ng-container *ngIf="activeTab === 'promotions'">
+        <app-data-table 
+            [data]="promotions" 
+            [cols]="promotionCols" 
+            [loading]="loadingPromotions" 
+            [lazy]="false"
+            [paginator]="true" 
+            [rows]="10" 
+            stateKey="catalog-promotions-table"
+            [hideSearch]="true"
+            [actions]="promotionActions" 
+            (onAction)="onPromotionAction($event)">
+        </app-data-table>
+      </ng-container>
+    </div>
+  </main>
+</div>

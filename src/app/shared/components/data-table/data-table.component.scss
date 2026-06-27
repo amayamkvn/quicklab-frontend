@@ -1,0 +1,91 @@
+.table-wrapper {
+    background: white;
+    border-radius: 16px;
+    padding: 0rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.025);
+    border: 1px solid rgba(241, 245, 249, 0.8);
+
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:host ::ng-deep {
+    .p-datatable {
+        .p-datatable-header {
+            background: transparent;
+            border: none;
+            padding: 2rem 2rem 2rem 0;
+            display: flex;
+            justify-content: flex-end;
+            /* Align search bar to the right */
+        }
+
+        .p-datatable-thead>tr>th {
+            background: transparent;
+            /* Clean minimalist header */
+            border-bottom: 2px solid #f1f5f9;
+            /* Subtle divider instead of background */
+            color: #64748b;
+            font-weight: 700;
+            padding: 1rem 1.25rem;
+            font-size: 0.825rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+
+            &:first-child {
+                border-top-left-radius: 8px;
+                border-bottom-left-radius: 8px;
+            }
+
+            &:last-child {
+                border-top-right-radius: 8px;
+                border-bottom-right-radius: 8px;
+            }
+        }
+
+        .p-datatable-tbody>tr {
+            background: transparent;
+            transition: all 0.2s ease;
+
+            >td {
+                border-bottom: 1px solid #f1f5f9;
+                padding: 1rem 1.25rem;
+                color: #334155;
+                font-size: 0.95rem;
+            }
+
+            &:last-child>td {
+                border-bottom: none;
+            }
+
+            &:hover {
+                background-color: #f8fafc !important;
+                transform: translateY(-1px);
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+                z-index: 1;
+                position: relative;
+            }
+        }
+
+        .p-paginator {
+            background: transparent;
+            border: none;
+            padding-top: 1.5rem;
+
+            .p-paginator-element {
+                border-radius: 50%;
+                min-width: 2.5rem;
+                height: 2.5rem;
+
+                &.p-highlight {
+                    background: #e85d5d;
+                    color: white;
+                    box-shadow: 0 2px 4px rgba(232, 93, 93, 0.3);
+                }
+            }
+        }
+    }
+
+
+}

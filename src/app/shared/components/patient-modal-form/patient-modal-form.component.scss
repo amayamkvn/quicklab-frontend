@@ -1,0 +1,204 @@
+/* =============================================
+   PATIENT MODAL FORM - Clean Minimalist Design
+   ============================================= */
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.25rem 0 0.5rem;
+
+    /* Section title separators */
+    .form-section-title {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #94a3b8;
+        padding: 1.25rem 0 0.5rem;
+        margin-top: 0.25rem;
+        border-top: 1px solid #f1f5f9;
+
+        &:first-child {
+            padding-top: 0;
+            margin-top: 0;
+            border-top: none;
+        }
+    }
+
+    /* Every form field is a vertical stack */
+    .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        margin-bottom: 0.85rem;
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+
+            .required {
+                color: #ef4444;
+                margin-left: 2px;
+            }
+        }
+
+        .error {
+            color: #ef4444;
+            font-size: 0.78rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+    }
+
+    /* Form actions footer */
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        padding-top: 1.25rem;
+        margin-top: 0.5rem;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    /* Override PrimeNG inputs inside modal - make them all full width */
+    ::ng-deep {
+
+        /* Text inputs */
+        input.p-inputtext,
+        textarea.p-inputtextarea {
+            width: 100% !important;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding: 0.65rem 0.9rem;
+            font-size: 0.9rem;
+            color: #1e293b;
+            background: #fafafa;
+            transition: border-color 0.15s, box-shadow 0.15s;
+            box-sizing: border-box;
+
+            &::placeholder {
+                color: #94a3b8;
+            }
+
+            &:focus {
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+                background: #fff;
+                outline: none;
+            }
+
+            &.ng-invalid.ng-touched {
+                border-color: #ef4444;
+            }
+        }
+
+        /* Dropdown full-width */
+        .p-dropdown {
+            width: 100% !important;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background: #fafafa;
+
+            &:not(.p-disabled):hover {
+                border-color: #94a3b8;
+            }
+
+            &:not(.p-disabled).p-focus {
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+            }
+
+            .p-dropdown-label {
+                padding: 0.65rem 0.9rem;
+                font-size: 0.9rem;
+                color: #1e293b;
+            }
+
+            .p-placeholder {
+                color: #94a3b8;
+            }
+        }
+
+        /* Calendar full-width */
+        .p-calendar {
+            width: 100% !important;
+
+            .p-inputtext {
+                width: 100% !important;
+                border-radius: 8px;
+                border: 1px solid #e2e8f0;
+                padding: 0.65rem 0.9rem;
+                font-size: 0.9rem;
+                background: #fafafa;
+
+                &:focus {
+                    border-color: #3b82f6;
+                    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+                    background: #fff;
+                }
+            }
+        }
+
+        /* InputMask full-width */
+        .p-inputmask {
+            width: 100% !important;
+
+            input {
+                width: 100% !important;
+                border-radius: 8px;
+                border: 1px solid #e2e8f0;
+                padding: 0.65rem 0.9rem;
+                font-size: 0.9rem;
+                background: #fafafa;
+
+                &:focus {
+                    border-color: #3b82f6;
+                    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+                    background: #fff;
+                    outline: none;
+                }
+            }
+        }
+
+        /* Button styles */
+        .p-button {
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding: 0.6rem 1.4rem;
+            transition: all 0.15s;
+
+            &.p-button-outlined {
+                border: 1px solid #e2e8f0;
+                color: #64748b;
+                background: transparent;
+
+                &:hover {
+                    background: #f8fafc;
+                    border-color: #cbd5e1;
+                    color: #374151;
+                }
+            }
+
+            &.p-button-primary {
+                background: #3b82f6;
+                border: 1px solid #3b82f6;
+                color: #fff;
+
+                &:hover {
+                    background: #2563eb;
+                    border-color: #2563eb;
+                }
+            }
+        }
+
+        /* Textarea */
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+    }
+}

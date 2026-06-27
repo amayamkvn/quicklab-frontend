@@ -1,0 +1,184 @@
+<!-- Header Section -->
+<header class="detail-header" *ngIf="!loading">
+  <div class="header-left">
+    <p class="header-badge">REGISTRO DE RESULTADOS</p>
+    <h1 class="header-title">{{ patientName || 'Paciente' }}</h1>
+    <div class="header-meta">
+      <i class="pi pi-id-card"></i>
+      <span>#{{ orderNumber }}</span>
+    </div>
+  </div>
+  <button class="btn-close" (click)="close()">
+    <i class="pi pi-times"></i>
+  </button>
+</header>
+
+<!-- Content Area -->
+<main class="content-shell" *ngIf="!loading">
+  
+  <!-- Summary Stats (Mini Bento) -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon-wrapper bg-primary">
+        <i class="pi pi-file stat-icon text-primary"></i>
+      </div>
+      <div>
+        <p class="stat-label">Total Exámenes</p>
+        <p class="stat-value">{{ totalExams < 10 ? '0' + totalExams : totalExams }}</p>
+      </div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-icon-wrapper bg-success">
+        <i class="pi pi-check-circle stat-icon text-success"></i>
+      </div>
+      <div>
+        <p class="stat-label">Completados</p>
+        <p class="stat-value text-success">{{ completedExams < 10 ? '0' + completedExams : completedExams }}</p>
+      </div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-icon-wrapper bg-warning">
+        <i class="pi pi-clock stat-icon text-warning"></i>
+      </div>
+      <div>
+        <p class="stat-label">Pendientes</p>
+        <p class="stat-value">{{ pendingExams < 10 ? '0' + pendingExams : pendingExams }}</p>
+      </div>
+    </div>
+  </div>
+
+  <ng-container *ngIf="examEntries.length === 0">
+    <div class="empty-state">
+      <i class="pi pi-check-circle empty-icon text-5xl mb-4 text-outline-var"></i>
+      <p class="text-on-surface-var font-medium">Esta orden no tiene exámenes registrados.</p>
+    </div>
+  </ng-container>
+
+  <!-- Exam Accordion List -->
+  <section class="exam-list" *ngIf="examEntries.length > 0">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div formArrayName="exams">
+        
+        <!-- Render each exam as an accordion item -->
+        <article
+          class="exam-article"
+          *ngFor="let entry of examEntries; let i = index"
+          [formGroupName]="i"
+          [ngClass]="{'expanded': expandedIndex === i, 'completed': entry.result.status === 'completed' || entry.result.status === 'delivered'}"
+        >
+          <!-- Accordion Header -->
+          <div class="exam-summary" (click)="toggleExam(i, $event)">
+            <div class="summary-left">
+              <div class="exam-icon-wrapper" [ngClass]="{
+                'bg-primary-container': expandedIndex === i,
+                'bg-surface-high': expandedIndex !== i
+              }">
+                <i class="pi" [ngClass]="{
+                  'pi-check-circle': entry.result.status === 'completed' || entry.result.status === 'delivered',
+                  'pi-pencil': entry.result.status !== 'completed' && entry.result.status !== 'delivered',
+                  'text-primary': expandedIndex === i,
+                  'text-on-surface-var': expandedIndex !== i
+                }" style="font-size: 1.25rem;"></i>
+              </div>
+              <div>
+                <h3 class="exam-title">{{ entry.examName }}</h3>
+                <p class="exam-code">Código: {{ entry.examCode || 'N/A' }}</p>
+              </div>
+            </div>
+            <div class="summary-right">
+              <p-tag [value]="getStatusLabel(entry.result.status)"
+                     [severity]="getStatusSeverity(entry.result.status)"
+                     styleClass="status-pill"></p-tag>
+              
+              <i class="pi toggle-icon" 
+                 [ngClass]="expandedIndex === i ? 'pi-chevron-up' : 'pi-chevron-down'"></i>
+            </div>
+          </div>
+
+          <!-- Accordion Body (Expanded Content) -->
+          <div class="exam-details" *ngIf="expandedIndex === i">
+            <div class="details-grid">
+              
+              <!-- Input Form Left -->
+              <div class="input-section">
+                
+                <div class="field-block">
+                  <label>Resultado <span class="text-error">*</span></label>
+                  <div class="input-wrapper">
+                     <!-- Usually one numeric output, but keeping it text/json to be flexible -->
+                    <textarea class="result-input" formControlName="resultValue" rows="2"
+                              placeholder="Ej. Valor numérico o texto..."></textarea>
+                  </div>
+                  <small class="error-msg" *ngIf="examGroup(i).get('resultValue')?.invalid && examGroup(i).get('resultValue')?.touched">
+                    El resultado es requerido.
+                  </small>
+                </div>
+
+                <div class="field-block">
+                  <label>Observaciones (Opcional)</label>
+                  <textarea class="obs-input" formControlName="observations" rows="2"
+                            placeholder="Notas clínicas adicionales..."></textarea>
+                </div>
+
+                <div class="field-block mt-2">
+                  <label>Estado del examen <span class="text-error">*</span></label>
+                  <p-dropdown formControlName="status" [options]="statusOptions"
+                              optionLabel="label" optionValue="value"
+                              styleClass="status-dropdown" appendTo="body"></p-dropdown>
+                </div>
+              </div>
+
+              <!-- Reference Info Right -->
+              <div class="reference-section" *ngIf="entry.normalValues">
+                <div class="ref-header">
+                  <i class="pi pi-info-circle"></i>
+                  <p>Valores de Referencia</p>
+                </div>
+                <div class="ref-content">
+                  <pre class="ref-pre">{{ entry.normalValues }}</pre>
+                  <p class="ref-warning">
+                    Los resultados fuera de este rango requieren revisión por el responsable clínico.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </form>
+  </section>
+</main>
+
+<!-- Footer Actions -->
+<footer class="detail-footer" *ngIf="!loading">
+  <div class="footer-security">
+    <i class="pi pi-shield"></i>
+    <p>Validado por sistema de seguridad</p>
+  </div>
+  
+  <div class="footer-buttons" *ngIf="examEntries.length > 0">
+    <button pButton type="button" label="Cancelar" class="btn-cancel" (click)="close()"></button>
+    <button pButton type="button" icon="pi pi-save" label="Guardar todos los resultados" 
+            class="btn-save shadow-md" [loading]="saving" (click)="onSubmit()"></button>
+  </div>
+  <div class="footer-buttons" *ngIf="examEntries.length === 0">
+    <button pButton type="button" label="Cerrar" class="btn-cancel" (click)="close()"></button>
+  </div>
+</footer>
+
+<!-- Loading State -->
+<div *ngIf="loading" class="skeleton-wrapper">
+  <p-skeleton width="30%" height="2rem" class="mb-2"></p-skeleton>
+  <p-skeleton width="70%" height="3rem" class="mb-4"></p-skeleton>
+  <div class="flex gap-4 mb-4">
+    <p-skeleton width="33%" height="5rem"></p-skeleton>
+    <p-skeleton width="33%" height="5rem"></p-skeleton>
+    <p-skeleton width="33%" height="5rem"></p-skeleton>
+  </div>
+  <p-skeleton width="100%" height="6rem" class="mb-3"></p-skeleton>
+  <p-skeleton width="100%" height="6rem"></p-skeleton>
+</div>

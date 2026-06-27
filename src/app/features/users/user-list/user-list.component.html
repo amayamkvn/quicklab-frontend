@@ -1,0 +1,32 @@
+<div class="page-container" style="padding-top: 190px;">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+
+  <app-page-header title="Usuarios" subtitle="Gestión de usuarios y accesos del sistema">
+  </app-page-header>
+
+  <main class="tray-wrapper">
+    <div class="tray-top-content">
+      <nav class="tray-tabs" style="border-bottom: none; padding-bottom: 1rem; align-items: center;">
+        <span class="p-input-icon-left" style="width: 300px;">
+          <i class="pi pi-search"></i>
+          <input pInputText type="text" (input)="onGlobalFilter($any($event.target).value)" 
+                 placeholder="Nombre de usuario ..." class="w-full" />
+        </span>
+        <span class="tray-spacer"></span>
+        <button class="btn-primary" (click)="createUser()">
+          <i class="pi pi-plus"></i>
+          <span>Nuevo Usuario</span>
+        </button>
+      </nav>
+    </div>
+    <div class="table-container">
+      <app-data-table [data]="users" [cols]="cols" [loading]="loading" [lazy]="true" [paginator]="true" [rows]="pageSize"
+        [totalRecords]="totalRecords"
+        (onLazyLoad)="onPageChange($event)"
+        [actions]="actions" (onAction)="onTableAction($event)"
+        [hideSearch]="true">
+      </app-data-table>
+    </div>
+  </main>
+</div>

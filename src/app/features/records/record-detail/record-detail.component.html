@@ -1,0 +1,175 @@
+<div class="page-container" style="padding-top: 190px;">
+    <p-toast></p-toast>
+
+    <!-- Original app-page-header preserved -->
+    <app-page-header title="Expediente Clínico" buttonLabel="Volver" buttonIcon="pi pi-arrow-left"
+        buttonClass="secondary" (actionClick)="goBack()">
+    </app-page-header>
+
+    <div class="content-wrapper" style="padding: 0rem 1.5rem;">
+
+        <!-- Loading -->
+        <div *ngIf="loading" class="flex justify-content-center p-5">
+            <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+        </div>
+
+        <!-- Stitch design content -->
+        <ng-container *ngIf="!loading && patient">
+
+            <!-- Patient editorial header -->
+            <header class="rcd-patient-header">
+                <div>
+                    <h1 class="rcd-patient-name">{{ patient.firstName }} {{ patient.lastName }}</h1>
+                    <div class="rcd-patient-meta">
+                        <span class="rcd-meta-chip">
+                            <i class="pi pi-calendar"></i>
+                            {{ patient.age }} AÑOS
+                        </span>
+                        <span class="rcd-meta-chip" *ngIf="patient.gender">
+                            <i class="pi pi-user"></i>
+                            {{ getGenderLabel(patient.gender) }}
+                        </span>
+                        <span class="rcd-meta-chip">
+                            <i class="pi pi-id-card"></i>
+                            ID: {{ patient.documentNumber }}
+                        </span>
+                        <span class="rcd-meta-chip" *ngIf="patient.phone">
+                            <i class="pi pi-phone"></i>
+                            {{ patient.phone }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Filter Bar -->
+                <div *ngIf="orders.length > 0" class="rcd-filter-wrapper">
+                    <button *ngIf="dateFilter" class="rcd-clear-btn" (click)="dateFilter = null" title="Limpiar filtro">
+                        <i class="pi pi-times"></i>
+                    </button>
+                    <span class="p-input-icon-left">
+                        <i class="pi pi-calendar" style="z-index: 1;"></i>
+                        <p-calendar [(ngModel)]="dateFilter" selectionMode="range" [readonlyInput]="true" placeholder="Filtrar por fecha" [showClear]="false" dateFormat="dd/mm/yy"></p-calendar>
+                    </span>
+                </div>
+            </header>
+
+            <!-- Empty state -->
+            <div *ngIf="orders.length === 0" class="rcd-empty">
+                <i class="pi pi-folder-open"></i>
+                <p>Este paciente no tiene ordenes registradas.</p>
+            </div>
+
+            <!-- Empty filtered state -->
+            <div *ngIf="orders.length > 0 && filteredOrders.length === 0" class="rcd-empty">
+                <i class="pi pi-filter"></i>
+                <p>No se encontraron ordenes en las fechas seleccionadas.</p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="rcd-timeline" *ngIf="filteredOrders.length > 0">
+                <div class="rcd-timeline-line"></div>
+
+                <article *ngFor="let order of filteredOrders; let i = index" class="rcd-timeline-item">
+
+                    <!-- Timeline dot -->
+                    <div class="rcd-timeline-dot" [class.rcd-timeline-dot--active]="i === 0"></div>
+
+                    <!-- Expandable card -->
+                    <details class="rcd-card" [attr.open]="i === 0 ? '' : null">
+
+                        <summary class="rcd-card-summary">
+                            <div class="rcd-card-info">
+                                <h2 class="rcd-card-title">{{ getOrderTitle(order) }}</h2>
+                                <p class="rcd-card-doctor" *ngIf="order.createdBy">
+                                    Creado por: {{ order.createdBy.firstName }} {{ order.createdBy.lastName }}
+                                </p>
+                            </div>
+                            <div class="rcd-card-meta">
+                                <div class="rcd-card-number-date">
+                                    <span class="rcd-order-number" [class.rcd-order-number--primary]="i === 0">
+                                        {{ order.orderNumber }}
+                                    </span>
+                                    <span class="rcd-order-date">{{ order.createdAt | date:'dd/MM/yyyy' }}</span>
+                                </div>
+                                <button class="rcd-print-btn" title="Imprimir orden"
+                                    (click)="printOrder($event, order)">
+                                    <i class="pi pi-print"></i>
+                                </button>
+                                <button class="rcd-email-btn"
+                                    [class.rcd-email-btn--sending]="sendingEmailOrderId === order.id"
+                                    [disabled]="sendingEmailOrderId === order.id"
+                                    [pTooltip]="(patient | json)?.includes('email') ? 'Enviar resultados por correo' : 'El paciente no tiene correo registrado'"
+                                    tooltipPosition="top"
+                                    (click)="sendResultsByEmail($event, order)">
+                                    <i class="pi" [class.pi-send]="sendingEmailOrderId !== order.id"
+                                       [class.pi-spin]="sendingEmailOrderId === order.id"
+                                       [class.pi-spinner]="sendingEmailOrderId === order.id"></i>
+                                </button>
+                                <span class="rcd-chevron-icon">
+                                    <i class="pi pi-chevron-down"></i>
+                                </span>
+                            </div>
+                        </summary>
+
+                        <!-- Results -->
+                        <div class="rcd-results-wrapper">
+
+                            <p *ngIf="getResultsForOrder(order.id).length === 0" class="rcd-results-empty">
+                                No hay resultados registrados para esta orden.
+                            </p>
+
+                            <ng-container *ngIf="getResultsForOrder(order.id).length > 0">
+                                <!-- Grid header -->
+                                <div class="rcd-grid-header">
+                                    <div class="rcd-gh-exam">Examen</div>
+                                    <div class="rcd-gh-result">Resultado</div>
+                                    <div class="rcd-gh-unit">Unidad</div>
+                                    <div class="rcd-gh-ref">Referencia</div>
+                                </div>
+
+                                <!-- Result rows -->
+                                <div *ngFor="let result of getResultsForOrder(order.id)" class="rcd-result-row">
+                                    <div class="rcd-r-exam">
+                                        <i class="pi" [class.pi-check-circle]="isResultCompleted(result)"
+                                            [class.pi-clock]="!isResultCompleted(result)"
+                                            [class.rcd-icon-ok]="isResultCompleted(result)"
+                                            [class.rcd-icon-pending]="!isResultCompleted(result)">
+                                        </i>
+                                        <span>{{ result.examType?.name }}</span>
+                                    </div>
+                                    <div class="rcd-r-result">
+                                        <span class="rcd-result-val"
+                                            [class.rcd-result-val--ok]="isResultCompleted(result)"
+                                            [class.rcd-result-val--pending]="!isResultCompleted(result)">
+                                            {{ getResultValue(result) }}
+                                        </span>
+                                    </div>
+                                    <div class="rcd-r-unit">{{ getResultUnit(result) }}</div>
+                                    <div class="rcd-r-ref">{{ getResultReference(result) }}</div>
+                                </div>
+
+                                <!-- Observations -->
+                                <ng-container *ngFor="let result of getResultsForOrder(order.id)">
+                                    <div *ngIf="result.observations" class="rcd-observation">
+                                        <i class="pi pi-info-circle"></i>
+                                        <span>
+                                            <strong>{{ result.examType?.name }}:</strong>
+                                            {{ result.observations }}
+                                        </span>
+                                    </div>
+                                </ng-container>
+                            </ng-container>
+                        </div>
+                    </details>
+                </article>
+            </div>
+
+        </ng-container>
+
+        <!-- Error state -->
+        <div *ngIf="!loading && !patient" class="rcd-empty">
+            <i class="pi pi-exclamation-triangle"></i>
+            <p>No se pudo cargar el expediente del paciente.</p>
+        </div>
+
+    </div>
+</div>

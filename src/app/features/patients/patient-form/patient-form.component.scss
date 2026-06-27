@@ -1,0 +1,402 @@
+.patient-form-container {
+  padding: 0 0rem;
+  padding-top: 14rem; // Espacio suficiente para el header fijo (altura del header + margen superior + buffer)
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: fadeIn 0.4s ease-in-out;
+  min-height: 100vh;
+
+  .form-card {
+    background: var(--bg-primary);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(26, 58, 82, 0.08);
+    padding: 2.5rem;
+    margin-top: 1.5rem; // Espacio adicional después del header
+    transition: all 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 8px 30px rgba(26, 58, 82, 0.12);
+    }
+  }
+
+  // Estilos para los fieldsets
+  ::ng-deep {
+    .p-fieldset {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      background: var(--bg-primary);
+      transition: all 0.3s ease;
+
+      &:hover {
+        border-color: var(--lab-blue);
+        box-shadow: 0 2px 8px rgba(74, 144, 200, 0.1);
+      }
+
+      .p-fieldset-legend {
+        background: linear-gradient(135deg, var(--lab-navy) 0%, var(--lab-blue) 100%);
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin-left: 1rem;
+        box-shadow: 0 2px 8px rgba(26, 58, 82, 0.15);
+
+        .p-fieldset-legend-text {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+      }
+
+      .p-fieldset-content {
+        padding: 1.5rem;
+        padding-top: 2rem; // Más espacio superior dentro del fieldset
+      }
+    }
+
+    // Mejoras para los campos de entrada (sin iconos dentro)
+    input,
+    .p-inputtext {
+      width: 100%;
+      border-radius: 8px;
+      border: 2px solid var(--border-color);
+      padding: 0.75rem 1rem;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+
+      &:focus,
+      &:focus-within {
+        border-color: var(--lab-blue);
+        box-shadow: 0 0 0 3px rgba(74, 144, 200, 0.1);
+        outline: none;
+      }
+
+      &:hover:not(:disabled) {
+        border-color: var(--lab-blue-light);
+      }
+    }
+
+    // InputMask sin iconos dentro
+    .p-inputmask {
+      width: 100%;
+      border-radius: 8px;
+      border: 2px solid var(--border-color);
+      padding: 0.75rem 1rem;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+
+      &:focus,
+      &:focus-within {
+        border-color: var(--lab-blue);
+        box-shadow: 0 0 0 3px rgba(74, 144, 200, 0.1);
+        outline: none;
+      }
+
+      &:hover:not(:disabled) {
+        border-color: var(--lab-blue-light);
+      }
+    }
+
+    // Estilos para el calendario (sin icono dentro)
+    .p-calendar {
+      width: 100%;
+
+      .p-inputtext {
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        border: 2px solid var(--border-color);
+        transition: all 0.3s ease;
+
+        &:focus {
+          border-color: var(--lab-blue);
+          box-shadow: 0 0 0 3px rgba(74, 144, 200, 0.1);
+          outline: none;
+        }
+
+        &:hover:not(:disabled) {
+          border-color: var(--lab-blue-light);
+        }
+      }
+
+      .p-datepicker-trigger {
+        background: var(--lab-blue);
+        border: none;
+        border-radius: 0 8px 8px 0;
+        color: white;
+        width: 3rem;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: var(--lab-blue-light);
+        }
+      }
+    }
+
+    // Estilos para el dropdown - mismo tamaño que los inputs
+    .p-dropdown {
+      width: 100%;
+      border-radius: 8px;
+      border: 2px solid var(--border-color);
+      transition: all 0.3s ease;
+      min-height: 44px; // Misma altura que los inputs (0.75rem padding * 2 + line-height)
+      display: flex;
+      align-items: center;
+
+      &:not(.p-disabled):hover {
+        border-color: var(--lab-blue-light);
+      }
+
+      &:not(.p-disabled).p-focus {
+        border-color: var(--lab-blue);
+        box-shadow: 0 0 0 3px rgba(74, 144, 200, 0.1);
+      }
+
+      .p-dropdown-label {
+        padding: 0.75rem 1rem;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start; // Alineación a la izquierda como los inputs
+        font-size: 0.95rem;
+        line-height: 1.5;
+        text-align: left;
+        width: 100%;
+        flex: 1;
+        
+        // Estilo para placeholder
+        &.p-placeholder {
+          color: var(--text-secondary);
+        }
+      }
+
+      .p-dropdown-trigger {
+        color: var(--lab-blue);
+        width: 3rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+    }
+
+    // Estilos para textarea
+    .p-inputtextarea {
+      width: 100%;
+      border-radius: 8px;
+      border: 2px solid var(--border-color);
+      padding: 0.75rem 1rem;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+      font-family: inherit;
+      resize: vertical;
+
+      &:focus {
+        border-color: var(--lab-blue);
+        box-shadow: 0 0 0 3px rgba(74, 144, 200, 0.1);
+        outline: none;
+      }
+
+      &:hover:not(:disabled) {
+        border-color: var(--lab-blue-light);
+      }
+    }
+
+    // Labels mejorados con iconos al lado del texto
+    label {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem; // Espacio generoso y visible entre icono y texto
+      font-size: 0.95rem;
+      line-height: 1.5;
+
+      i {
+        font-size: 1rem;
+        color: var(--lab-blue);
+        flex-shrink: 0; // Evita que el icono se comprima
+      }
+
+      span {
+        flex: 1;
+      }
+
+      .iconForm {
+        padding-right: .5rem;
+      }
+
+      // Iconos informativos (info-circle)
+      .pi-info-circle {
+        cursor: help;
+        padding-right: 1rem;
+        opacity: 0.6;
+        transition: opacity 0.2s ease;
+        margin-left: auto; // Alinea el icono de info a la derecha
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+
+        &:hover {
+          opacity: 1;
+        }
+      }
+    }
+
+    // Mensajes de error mejorados
+    .p-error {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: var(--danger-color);
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+      animation: slideDown 0.3s ease;
+
+      i {
+        font-size: 0.875rem;
+      }
+    }
+
+    // Divider mejorado
+    .p-divider {
+      margin: 2rem 0;
+      border-color: var(--border-color);
+
+      .p-divider-content {
+        background: var(--bg-primary);
+        padding: 0 1rem;
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+      }
+    }
+
+    // Botones mejorados
+    .p-button {
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+      &:not(:disabled):hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      &:not(:disabled):active {
+        transform: translateY(0);
+      }
+
+      &.p-button-primary {
+        background: linear-gradient(135deg, var(--lab-blue) 0%, var(--lab-blue-light) 100%);
+        border: none;
+
+        &:hover {
+          background: linear-gradient(135deg, var(--lab-blue-light) 0%, var(--lab-blue) 100%);
+        }
+      }
+
+      &.p-button-outlined {
+        border: 2px solid;
+        background: transparent;
+
+        &.p-button-secondary {
+          border-color: var(--text-secondary);
+          color: var(--text-secondary);
+
+          &:hover {
+            background: var(--text-secondary);
+            color: white;
+            border-color: var(--text-secondary);
+          }
+        }
+      }
+    }
+  }
+
+  // Sección de botones de acción
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--border-color-light);
+  }
+
+  // Grid mejorado
+  .p-fluid {
+    .field {
+      margin-bottom: 1.5rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  // Responsive
+  @media (max-width: 768px) {
+    padding: 0 0.5rem;
+    padding-top: 12rem; // Espacio adecuado en móvil para el header
+
+    .form-card {
+      padding: 1.5rem;
+      border-radius: 12px;
+    }
+
+    ::ng-deep {
+      .p-fieldset {
+        .p-fieldset-legend {
+          padding: 0.75rem 1rem;
+          font-size: 1rem;
+          margin-left: 0.5rem;
+        }
+
+        .p-fieldset-content {
+          padding: 1rem;
+        }
+      }
+
+      .p-button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    .form-actions {
+      flex-direction: column-reverse;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+}
+
+// Animaciones
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

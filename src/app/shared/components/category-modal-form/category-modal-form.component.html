@@ -1,0 +1,32 @@
+<form [formGroup]="categoryForm" (ngSubmit)="onSubmit()" class="modal-form">
+    <div class="form-section-title">Datos de la Categoría</div>
+
+    <div class="form-field">
+        <label for="name">Nombre <span class="required">*</span></label>
+        <input pInputText id="name" formControlName="name" placeholder="Ingrese el nombre de la categoría" autofocus />
+        <small class="error" *ngIf="categoryForm.get('name')?.invalid && categoryForm.get('name')?.touched">
+            El nombre es requerido
+        </small>
+    </div>
+
+    <div class="form-field">
+        <label for="description">Descripción</label>
+        <textarea pInputTextarea id="description" formControlName="description" rows="3"
+            placeholder="Ingrese una descripción opcional"></textarea>
+    </div>
+
+    <div class="form-field">
+        <label for="isActive">Estado <span class="required">*</span></label>
+        <p-dropdown id="isActive" [options]="statusOptions" formControlName="isActive" optionLabel="label" optionValue="value"
+            styleClass="w-full" appendTo="body">
+        </p-dropdown>
+    </div>
+
+    <!-- Acciones -->
+    <div class="form-actions">
+        <button pButton type="button" label="Cancelar" class="p-button-outlined p-button-secondary"
+            (click)="onCancel()"></button>
+        <button pButton type="submit" [label]="isEditMode ? 'Actualizar Categoría' : 'Guardar Categoría'"
+            [loading]="loading" class="p-button-primary"></button>
+    </div>
+</form>

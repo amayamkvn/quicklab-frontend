@@ -1,0 +1,64 @@
+<!-- Main Layout Container -->
+<div class="layout-container">
+
+  <!-- Background Animation removed for main layout -->
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <img src="assets/images/logo_v1.jpg" alt="Laboratorio Martínez Ruíz" class="logo-image">
+    </div>
+
+
+    <!-- Navigation Section -->
+    <div class="sidebar-section">
+      <h3 class="section-title">Navegación</h3>
+
+      <nav class="sidebar-menu" *ngIf="!navigationLoading">
+        <a *ngFor="let menuItem of sidebarMenus" [routerLink]="menuItem.routerLink" routerLinkActive="active"
+          class="menu-item" [class.active]="router.url === menuItem.routerLink">
+          <i [class]="menuItem.icon || 'pi pi-circle'"></i>
+          <span>{{ menuItem.title }}</span>
+        </a>
+      </nav>
+
+      <!-- Loading State -->
+      <div *ngIf="navigationLoading" class="menu-loading">
+        <span>Cargando menú...</span>
+      </div>
+    </div>
+
+    <!-- Spacer -->
+    <div style="flex: 1;"></div>
+
+    <!-- Logout Section -->
+    <div class="sidebar-section sidebar-footer" style="padding-bottom: 0;">
+      <div class="logout-button" (click)="logout()"
+        style="cursor: pointer; display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; color: #ef4444; border-radius: 8px; transition: background 0.2s;">
+        <i class="pi pi-sign-out"></i>
+        <span style="font-weight: 500;">Cerrar Sesión</span>
+      </div>
+    </div>
+
+    <!-- User Profile -->
+    <div class="sidebar-user" *ngIf="currentUser"
+      style="padding: 1rem 1.25rem; display: flex; align-items: center; gap: 0.75rem;">
+      <div class="user-avatar"
+        style="width: 32px; height: 32px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 600; color: #475569;">
+        <i class="pi pi-user"></i>
+      </div>
+      <div class="user-info" style="display: flex; flex-direction: column;">
+        <div class="user-name" style="font-size: 0.875rem; font-weight: 600; color: #1e293b;">{{ getUserDisplayName() }}
+        </div>
+        <div class="user-role" style="font-size: 0.75rem; color: #64748b;">{{ getUserRole() }}</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content" style="flex-grow: 1; min-width: 0; width: 100%;">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

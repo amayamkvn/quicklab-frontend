@@ -1,0 +1,202 @@
+/* =============================================
+   PROMOTION MODAL FORM - Inherits catalog design system
+   ============================================= */
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.25rem 0 0.5rem;
+
+    .form-section-title {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #94a3b8;
+        padding: 1.25rem 0 0.5rem;
+        margin-top: 0.25rem;
+        border-top: 1px solid #f1f5f9;
+
+        &:first-child {
+            padding-top: 0;
+            margin-top: 0;
+            border-top: none;
+        }
+    }
+
+    .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        margin-bottom: 0.85rem;
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+
+            .required {
+                color: #ef4444;
+                margin-left: 2px;
+            }
+        }
+
+        .error {
+            color: #ef4444;
+            font-size: 0.78rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+    }
+
+    /* Input with suffix/prefix decoration */
+    .input-with-suffix,
+    .input-with-prefix {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0;
+
+        .prefix {
+            position: absolute;
+            left: 0.9rem;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .suffix {
+            position: absolute;
+            right: 0.9rem;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        &.input-with-prefix {
+            ::ng-deep .p-inputnumber-input,
+            ::ng-deep input.p-inputtext {
+                padding-left: 2rem !important;
+            }
+        }
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        padding-top: 1.25rem;
+        margin-top: 0.5rem;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    ::ng-deep {
+        input.p-inputtext,
+        input.p-password-input,
+        textarea.p-inputtextarea {
+            width: 100% !important;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding: 0.65rem 0.9rem;
+            font-size: 0.9rem;
+            color: #1e293b;
+            background: #fafafa;
+            transition: border-color 0.15s, box-shadow 0.15s;
+            box-sizing: border-box;
+
+            &::placeholder { color: #94a3b8; }
+
+            &:focus {
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+                background: #fff;
+                outline: none;
+            }
+
+            &.ng-invalid.ng-touched { border-color: #ef4444; }
+        }
+
+        /* InputNumber */
+        .p-inputnumber {
+            width: 100% !important;
+
+            .p-inputnumber-input {
+                width: 100% !important;
+                border-radius: 8px;
+                border: 1px solid #e2e8f0;
+                padding: 0.65rem 2.5rem 0.65rem 0.9rem;
+                font-size: 0.9rem;
+                background: #fafafa;
+
+                &:focus {
+                    border-color: #3b82f6;
+                    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+                    background: #fff;
+                    outline: none;
+                }
+            }
+        }
+
+        /* Dropdown */
+        .p-dropdown {
+            width: 100% !important;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background: #fafafa;
+
+            &:not(.p-disabled):hover { border-color: #94a3b8; }
+
+            &:not(.p-disabled).p-focus {
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+            }
+
+            .p-dropdown-label {
+                padding: 0.65rem 0.9rem;
+                font-size: 0.9rem;
+                color: #1e293b;
+            }
+
+            .p-placeholder { color: #94a3b8; }
+        }
+
+        /* Buttons */
+        .p-button {
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding: 0.6rem 1.4rem;
+            transition: all 0.15s;
+
+            &.p-button-outlined {
+                border: 1px solid #e2e8f0;
+                color: #64748b;
+                background: transparent;
+
+                &:hover {
+                    background: #f8fafc;
+                    border-color: #cbd5e1;
+                    color: #374151;
+                }
+            }
+
+            &.p-button-primary {
+                background: #3b82f6;
+                border: 1px solid #3b82f6;
+                color: #fff;
+
+                &:hover {
+                    background: #2563eb;
+                    border-color: #2563eb;
+                }
+            }
+        }
+
+        textarea { resize: vertical; min-height: 60px; }
+    }
+}

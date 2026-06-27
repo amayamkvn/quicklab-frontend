@@ -1,0 +1,151 @@
+<!-- Loading Skeleton -->
+<ng-container *ngIf="loading">
+  <div class="skeleton-wrapper">
+    <div class="sk-header">
+      <p-skeleton shape="circle" size="5rem"></p-skeleton>
+      <div class="sk-header-info">
+        <p-skeleton width="200px" height="2.5rem" class="mb-2"></p-skeleton>
+        <p-skeleton width="150px" height="1rem"></p-skeleton>
+      </div>
+    </div>
+    <div class="sk-content">
+      <p-skeleton width="100%" height="150px"></p-skeleton>
+      <p-skeleton width="100%" height="200px" styleClass="mt-4"></p-skeleton>
+    </div>
+  </div>
+</ng-container>
+
+<!-- Patient Detail Modal -->
+<div class="patient-modal-wrapper" *ngIf="!loading && patient">
+  
+  <button (click)="close()" class="btn-close-absolute">
+    <i class="pi pi-times"></i>
+  </button>
+
+  <!-- Header Section -->
+  <div class="modal-hero">
+    <div class="avatar-circle">
+      <i class="pi pi-user avatar-icon"></i>
+    </div>
+    <div class="hero-info">
+      <div class="name-row">
+        <h1 class="hero-name">{{ patient.firstName }} {{ patient.lastName }}</h1>
+        <p-tag [value]="patient.isActive ? 'Activo' : 'Inactivo'" 
+               [severity]="patient.isActive ? 'success' : 'danger'"
+               styleClass="status-tag"></p-tag>
+      </div>
+      <p class="hero-id">ID: {{ patient.documentNumber }}</p>
+    </div>
+  </div>
+
+  <!-- Content Canvas -->
+  <div class="modal-content">
+
+    <!-- Personal Data Section -->
+    <section class="info-section">
+      <div class="section-badge">Datos Personales</div>
+      <div class="info-grid cols-3 text-center md:text-left">
+        <div class="info-block">
+          <p class="info-label">Fecha de Nacimiento</p>
+          <p class="info-value">{{ patient.birthDate | date:'dd MMM, yyyy' }}</p>
+        </div>
+        <div class="info-block">
+          <p class="info-label">Edad</p>
+          <p class="info-value">{{ patient.age }} Años</p>
+        </div>
+        <div class="info-block">
+          <p class="info-label">Género</p>
+          <p class="info-value">{{ getGenderLabel(patient.gender) }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Data Section -->
+    <section class="info-section">
+      <div class="section-badge">Datos de Contacto</div>
+      <div class="info-grid cols-2">
+        <div class="info-block">
+          <p class="info-label">Teléfono</p>
+          <div class="info-value-with-icon">
+            <i class="pi pi-phone icon-primary"></i>
+            <p>{{ patient.phone || '—' }}</p>
+          </div>
+        </div>
+        <div class="info-block">
+          <p class="info-label">Email</p>
+          <div class="info-value-with-icon">
+            <i class="pi pi-envelope icon-primary"></i>
+            <p class="email-link">{{ patient.email || '—' }}</p>
+          </div>
+        </div>
+        <div class="info-block full-width mt-2">
+          <p class="info-label">Dirección</p>
+          <div class="info-value-with-icon align-top">
+            <i class="pi pi-map-marker icon-primary pt-1"></i>
+            <p class="address-text">{{ patient.address || '—' }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Medical & Emergency Info (If any exists) -->
+    <section class="info-section" *ngIf="patient.allergies || patient.medications || patient.emergencyContact">
+      <div class="section-badge">Información Médica y Emergencia</div>
+      <div class="info-grid cols-2">
+        <div class="info-block full-width" *ngIf="patient.allergies">
+          <p class="info-label">Alergias Conocidas</p>
+          <div class="info-value-with-icon align-top">
+            <i class="pi pi-exclamation-triangle text-error pt-1"></i>
+            <p class="text-on-surface">{{ patient.allergies }}</p>
+          </div>
+        </div>
+        
+        <div class="info-block full-width mt-2" *ngIf="patient.medications">
+          <p class="info-label">Medicamentos o padecimientos</p>
+          <div class="info-value-with-icon align-top">
+            <i class="pi pi-receipt text-primary pt-1"></i>
+            <p class="text-on-surface">{{ patient.medications }}</p>
+          </div>
+        </div>
+
+        <ng-container *ngIf="patient.emergencyContact">
+          <div class="info-block mt-4">
+            <p class="info-label">Contacto de Emergencia</p>
+            <div class="info-value-with-icon">
+              <i class="pi pi-user-plus icon-primary"></i>
+              <p>{{ patient.emergencyContact }}</p>
+            </div>
+          </div>
+          <div class="info-block mt-4" *ngIf="patient.emergencyPhone">
+            <p class="info-label">Teléfono de Emergencia</p>
+            <div class="info-value-with-icon">
+              <i class="pi pi-phone icon-primary"></i>
+              <p>{{ patient.emergencyPhone }}</p>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer Section -->
+  <div class="modal-footer">
+    <div class="footer-history">
+      <i class="pi pi-history"></i>
+      <p>Última actualización: {{ patient.updatedAt ? (patient.updatedAt | date:'dd/MM/yyyy HH:mm') : 'Desconocida' }}</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Not found -->
+<div class="patient-modal-wrapper empty-wrapper" *ngIf="!loading && !patient">
+  <button (click)="close()" class="btn-close-absolute">
+    <i class="pi pi-times"></i>
+  </button>
+  <div class="empty-state">
+    <i class="pi pi-user-minus empty-icon text-5xl mb-4 text-outline-var"></i>
+    <p class="text-on-surface-var font-medium">No se encontró la información del paciente.</p>
+  </div>
+</div>

@@ -1,0 +1,63 @@
+<div class="card" *ngIf="patient">
+    <div class="flex justify-content-between align-items-center mb-4">
+        <div class="flex align-items-center gap-3">
+            <button pButton icon="pi pi-arrow-left" class="p-button-text" (click)="goBack()"></button>
+            <h2 class="m-0 text-primary">{{ patient.firstName }} {{ patient.lastName }}</h2>
+            <p-tag [value]="patient.isActive ? 'Activo' : 'Inactivo'"
+                [severity]="patient.isActive ? 'success' : 'danger'"></p-tag>
+        </div>
+        <button pButton label="Editar" icon="pi pi-pencil" (click)="editPatient()"></button>
+    </div>
+
+    <div class="grid">
+        <div class="col-12 md:col-6">
+            <p-card header="Información Personal">
+                <div class="grid">
+                    <div class="col-6 font-bold">Documento:</div>
+                    <div class="col-6">{{ patient.documentNumber }}</div>
+
+                    <div class="col-6 font-bold">Fecha Nacimiento:</div>
+                    <div class="col-6">{{ patient.birthDate | date:'dd/MM/yyyy' }}</div>
+
+                    <div class="col-6 font-bold">Edad:</div>
+                    <div class="col-6">{{ patient.age }} años</div>
+
+                    <div class="col-6 font-bold">Género:</div>
+                    <div class="col-6">{{ patient.gender }}</div>
+                </div>
+            </p-card>
+        </div>
+
+        <div class="col-12 md:col-6">
+            <p-card header="Contacto">
+                <div class="grid">
+                    <div class="col-6 font-bold">Teléfono:</div>
+                    <div class="col-6">{{ patient.phone || 'N/A' }}</div>
+
+                    <div class="col-6 font-bold">Email:</div>
+                    <div class="col-6">{{ patient.email || 'N/A' }}</div>
+
+                    <div class="col-6 font-bold">Dirección:</div>
+                    <div class="col-6">{{ patient.address || 'N/A' }}</div>
+                </div>
+            </p-card>
+        </div>
+
+        <div class="col-12 mt-3">
+            <p-card header="Información Médica">
+                <div class="grid">
+                    <div class="col-12 md:col-6">
+                        <div class="font-bold mb-2">Alergias:</div>
+                        <div class="p-3 surface-100 border-round">{{ patient.allergies || 'Ninguna registrada' }}</div>
+                    </div>
+
+                    <div class="col-12 md:col-6">
+                        <div class="font-bold mb-2">Medicamentos:</div>
+                        <div class="p-3 surface-100 border-round">{{ patient.medications || 'Ninguno registrado' }}
+                        </div>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,86 @@
+<div class="card">
+    <p-toast></p-toast>
+
+    <div class="flex justify-content-between align-items-center mb-4">
+        <h2 class="m-0 text-primary">{{ isEditMode ? 'Editar Examen' : 'Nuevo Examen' }}</h2>
+    </div>
+
+    <form [formGroup]="examForm" (ngSubmit)="onSubmit()" class="p-fluid grid">
+
+        <!-- Información Básica -->
+        <div class="col-12">
+            <h4 class="mb-2 text-500">Información Básica</h4>
+            <hr class="mb-3 border-top-1 border-none surface-border" />
+        </div>
+
+        <div class="field col-12 md:col-12">
+            <label for="name">Nombre del Examen *</label>
+            <input pInputText id="name" formControlName="name" />
+            <small class="p-error" *ngIf="examForm.get('name')?.invalid && examForm.get('name')?.touched">
+                El nombre es requerido.
+            </small>
+        </div>
+
+        <div class="field col-12 md:col-6">
+            <label for="categoryId">Categoría *</label>
+            <p-dropdown id="categoryId" [options]="categories" formControlName="categoryId"
+                placeholder="Seleccione una categoría"
+                [loading]="categoriesLoading">
+            </p-dropdown>
+            <small class="p-error" *ngIf="examForm.get('categoryId')?.invalid && examForm.get('categoryId')?.touched">
+                Seleccione una categoría.
+            </small>
+        </div>
+
+        <div class="field col-12 md:col-6">
+            <label for="price">Precio *</label>
+            <div class="p-inputgroup">
+                <span class="p-inputgroup-addon">L</span>
+                <input pInputText id="price" type="number" formControlName="price"
+                    step="0.01" min="0" placeholder="0.00" />
+            </div>
+            <small class="p-error" *ngIf="examForm.get('price')?.invalid && examForm.get('price')?.touched">
+                El precio es requerido.
+            </small>
+        </div>
+
+        <!-- Detalles Técnicos -->
+        <div class="col-12 mt-3">
+            <h4 class="mb-2 text-500">Detalles Técnicos</h4>
+            <hr class="mb-3 border-top-1 border-none surface-border" />
+        </div>
+
+        <div class="field col-12 md:col-6">
+            <label for="sample">Tipo de Muestra</label>
+            <input pInputText id="sample" formControlName="sample" placeholder="Ej: Sangre, Orina" />
+        </div>
+
+        <div class="field col-12 md:col-6">
+            <label for="normalValues">Valores Normales</label>
+            <textarea pInputTextarea id="normalValues" formControlName="normalValues" rows="3"></textarea>
+        </div>
+
+        <div class="field col-12">
+            <label for="description">Descripción Detallada</label>
+            <textarea pInputTextarea id="description" formControlName="description" rows="3"></textarea>
+        </div>
+
+        <!-- Configuración -->
+        <div class="col-12 mt-3">
+            <h4 class="mb-2 text-500">Configuración</h4>
+            <hr class="mb-3 border-top-1 border-none surface-border" />
+        </div>
+
+        <div class="field col-12 md:col-6 flex align-items-center gap-2">
+            <p-checkbox id="isActive" formControlName="isActive" [binary]="true"></p-checkbox>
+            <label for="isActive">Activo para realizar</label>
+        </div>
+
+        <!-- Botones -->
+        <div class="col-12 flex justify-content-end gap-2 mt-4">
+            <button pButton type="button" label="Cancelar" class="p-button-secondary p-button-outlined"
+                (click)="onCancel()"></button>
+            <button pButton type="submit" label="Guardar" [loading]="loading"></button>
+        </div>
+    </form>
+</div>

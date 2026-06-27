@@ -1,0 +1,185 @@
+<div class="page-container" style="padding-top: 190px;">
+
+    <app-page-header title="Cierre de Caja" subtitle="Resumen financiero del laboratorio"></app-page-header>
+
+    <div class="content-wrapper" style="padding: 0 1.5rem;">
+
+        <!-- Period Tabs + Print -->
+        <div class="cc-toolbar">
+            <div class="cc-tabs">
+                <button class="cc-tab" [class.cc-tab--active]="activeTab === 'today'" (click)="setTab('today')">
+                    <i class="pi pi-calendar"></i> Hoy
+                </button>
+                <button class="cc-tab" [class.cc-tab--active]="activeTab === 'week'" (click)="setTab('week')">
+                    <i class="pi pi-calendar-plus"></i> Semana
+                </button>
+                <button class="cc-tab" [class.cc-tab--active]="activeTab === 'month'" (click)="setTab('month')">
+                    <i class="pi pi-calendar-times"></i> Mes
+                </button>
+            </div>
+            <div class="cc-toolbar-right">
+                <span class="cc-period-label">{{ periodLabel }}</span>
+                <button class="cc-print-btn" (click)="printReport()" pTooltip="Imprimir cierre">
+                    <i class="pi pi-print"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div *ngIf="loading" class="cc-loading">
+            <div class="cc-metrics-grid">
+                <p-skeleton *ngFor="let i of [1,2,3,4]" height="120px" borderRadius="12px"></p-skeleton>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <ng-container *ngIf="!loading && data">
+
+            <!-- Metric Cards -->
+            <div class="cc-metrics-grid">
+                <div class="cc-metric-card cc-metric--collected">
+                    <div class="cc-metric-icon"><i class="pi pi-wallet"></i></div>
+                    <div class="cc-metric-body">
+                        <span class="cc-metric-label">Cobrado</span>
+                        <span class="cc-metric-value">L {{ data.totalCollected | number:'1.2-2' }}</span>
+                    </div>
+                </div>
+
+                <div class="cc-metric-card cc-metric--debt">
+                    <div class="cc-metric-icon"><i class="pi pi-exclamation-triangle"></i></div>
+                    <div class="cc-metric-body">
+                        <span class="cc-metric-label">Adeudado Global</span>
+                        <span class="cc-metric-value">L {{ data.totalDebt | number:'1.2-2' }}</span>
+                        <span class="cc-metric-sub">{{ data.debtorCount }} {{ data.debtorCount === 1 ? 'cliente' : 'clientes' }}</span>
+                    </div>
+                </div>
+
+                <div class="cc-metric-card cc-metric--sales">
+                    <div class="cc-metric-icon"><i class="pi pi-percentage"></i></div>
+                    <div class="cc-metric-body">
+                        <span class="cc-metric-label">Descuentos</span>
+                        <span class="cc-metric-value">L {{ data.totalDiscount | number:'1.2-2' }}</span>
+                    </div>
+                </div>
+
+                <div class="cc-metric-card cc-metric--orders">
+                    <div class="cc-metric-icon"><i class="pi pi-file"></i></div>
+                    <div class="cc-metric-body">
+                        <span class="cc-metric-label">Órdenes</span>
+                        <span class="cc-metric-value">{{ data.totalOrders }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Breakdown -->
+            <div class="cc-section" *ngIf="data.cashTotal > 0 || data.cardTotal > 0 || data.transferTotal > 0">
+                <h3 class="cc-section-title">Desglose por Método de Pago</h3>
+                <div class="cc-payment-breakdown">
+                    <div class="cc-payment-row">
+                        <div class="cc-payment-label"><i class="pi pi-money-bill"></i> Efectivo</div>
+                        <div class="cc-payment-bar-wrapper">
+                            <div class="cc-payment-bar cc-bar--cash" [style.width.%]="(data.cashTotal / maxPaymentMethod) * 100"></div>
+                        </div>
+                        <div class="cc-payment-amount">L {{ data.cashTotal | number:'1.2-2' }}</div>
+                    </div>
+                    <div class="cc-payment-row">
+                        <div class="cc-payment-label"><i class="pi pi-credit-card"></i> Tarjeta</div>
+                        <div class="cc-payment-bar-wrapper">
+                            <div class="cc-payment-bar cc-bar--card" [style.width.%]="(data.cardTotal / maxPaymentMethod) * 100"></div>
+                        </div>
+                        <div class="cc-payment-amount">L {{ data.cardTotal | number:'1.2-2' }}</div>
+                    </div>
+                    <div class="cc-payment-row">
+                        <div class="cc-payment-label"><i class="pi pi-building"></i> Transferencia</div>
+                        <div class="cc-payment-bar-wrapper">
+                            <div class="cc-payment-bar cc-bar--transfer" [style.width.%]="(data.transferTotal / maxPaymentMethod) * 100"></div>
+                        </div>
+                        <div class="cc-payment-amount">L {{ data.transferTotal | number:'1.2-2' }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="cc-section">
+                <h3 class="cc-section-title">Órdenes del Período</h3>
+                <div class="cc-table-wrapper" *ngIf="data.orders.length > 0; else noOrders">
+                    <p-table [value]="data.orders" [paginator]="data.orders.length > 10" [rows]="10"
+                        styleClass="p-datatable-sm" [rowHover]="true" responsiveLayout="scroll">
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th>N° Orden</th>
+                                <th>Paciente</th>
+                                <th style="text-align: right;">Total</th>
+                                <th style="text-align: right;">Descuento</th>
+                                <th style="text-align: right;">Pagado</th>
+                                <th style="text-align: center;">Estado</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-order>
+                            <tr>
+                                <td class="cc-mono">{{ order.orderNumber }}</td>
+                                <td>{{ order.patientName }}</td>
+                                <td style="text-align: right;">L {{ order.totalAmount | number:'1.2-2' }}</td>
+                                <td style="text-align: right;">L {{ order.discountAmount | number:'1.2-2' }}</td>
+                                <td style="text-align: right;">L {{ order.amountPaid | number:'1.2-2' }}</td>
+                                <td style="text-align: center;">
+                                    <p-tag [severity]="getPaymentStatusSeverity(order.paymentStatus)"
+                                        [value]="getPaymentStatusLabel(order.paymentStatus)"></p-tag>
+                                </td>
+                                <td>{{ order.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+                <ng-template #noOrders>
+                    <div class="cc-empty">
+                        <i class="pi pi-inbox"></i>
+                        <p>No hay órdenes en este período.</p>
+                    </div>
+                </ng-template>
+            </div>
+
+            <!-- Debtors Table -->
+            <div class="cc-section" *ngIf="data.debtors.length > 0">
+                <h3 class="cc-section-title cc-section-title--danger">
+                    <i class="pi pi-exclamation-circle"></i> Cuentas por Cobrar
+                </h3>
+                <div class="cc-table-wrapper">
+                    <p-table [value]="data.debtors" [paginator]="data.debtors.length > 10" [rows]="10"
+                        styleClass="p-datatable-sm" [rowHover]="true" responsiveLayout="scroll">
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th>Paciente</th>
+                                <th>N° Orden</th>
+                                <th style="text-align: right;">Total</th>
+                                <th style="text-align: right;">Pagado</th>
+                                <th style="text-align: right;">Saldo</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-debtor>
+                            <tr>
+                                <td class="cc-font-medium">{{ debtor.patientName }}</td>
+                                <td class="cc-mono">{{ debtor.orderNumber }}</td>
+                                <td style="text-align: right;">L {{ debtor.totalAmount | number:'1.2-2' }}</td>
+                                <td style="text-align: right;">L {{ debtor.amountPaid | number:'1.2-2' }}</td>
+                                <td style="text-align: right;" class="cc-debt-amount">L {{ debtor.balance | number:'1.2-2' }}</td>
+                                <td>{{ debtor.createdAt | date:'dd/MM/yyyy' }}</td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="footer">
+                            <tr>
+                                <td colspan="4" style="text-align: right; font-weight: 700;">Total Adeudado:</td>
+                                <td style="text-align: right;" class="cc-debt-amount cc-font-bold">L {{ data.totalDebt | number:'1.2-2' }}</td>
+                                <td></td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+            </div>
+
+        </ng-container>
+
+    </div>
+</div>

@@ -1,0 +1,46 @@
+/* =====================================================
+   RECORD LIST TRAY
+   ===================================================== */
+$surface-container-lowest: #ffffff;
+
+.tray-wrapper {
+  width: 100%;
+  margin-top: 1.5rem; /* spacing from blue header above */
+  background-color: $surface-container-lowest;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 40px rgba(42, 52, 57, 0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.table-container {
+  flex-grow: 1;
+  overflow-x: auto;
+  padding-top: 0.5rem; /* give some breathing room at the top */
+
+  /* Scope override: make data-table fill the full tray width,
+     overriding the shared component's 96% / margin: 0 defaults */
+  ::ng-deep .table-wrapper {
+    width: 100% !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+
+  ::ng-deep .p-datatable-header {
+    padding: 1.25rem 2rem !important;
+    border: none !important;
+  }
+
+  ::ng-deep .p-datatable {
+    .p-datatable-thead > tr > th {
+      padding: 1rem 2rem !important;
+    }
+    .p-datatable-tbody > tr > td {
+      padding: 1.25rem 2rem !important;
+    }
+  }
+}

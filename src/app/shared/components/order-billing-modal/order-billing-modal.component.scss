@@ -1,0 +1,446 @@
+/* =====================================================
+   ORDER BILLING MODAL — Stitch-inspired redesign
+   Using Inter + Manrope, Material Design 3 palette
+   ===================================================== */
+
+// ── Design tokens ──────────────────────────────────────
+$primary:          #316190;
+$primary-dim:      #235583;
+$on-surface:       #2a3439;
+$on-surface-var:   #566166;
+$surface-low:      #f0f4f7;
+$surface-container:#e8eff3;
+$surface-high:     #e1e9ee;
+$outline-var:      rgba(#a9b4b9, 0.25);
+$error:            #dc2626;
+$success:          #059669;
+$font-headline:    'Manrope', sans-serif;
+$font-body:        'Inter', sans-serif;
+
+// ─────────────────────────────────────────────────────
+.billing-modal {
+  padding: 0.25rem 0 0;
+  font-family: $font-body;
+  color: $on-surface;
+
+  .skeleton-wrap { padding: 0.5rem 0 1rem; }
+
+  // ── Paid banner ──────────────────────────────────
+  .paid-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    padding: 0.65rem 1rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    i { color: #22c55e; }
+  }
+
+  // ── Order info chip ──────────────────────────────
+  .order-info-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: #ede9fe;
+    color: #5b21b6;
+    border: 1px solid #ddd6fe;
+    border-radius: 999px;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1.1rem;
+    i { font-size: 0.75rem; }
+  }
+
+  // ── Patient card ─────────────────────────────────
+  .patient-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    background: $surface-low;
+    border-radius: 14px;
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 1.5rem;
+
+    .patient-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .field-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: $on-surface-var;
+    }
+
+    .field-value {
+      font-family: $font-headline;
+      font-weight: 700;
+      font-size: 1rem;
+      color: $on-surface;
+    }
+  }
+
+  // ── Exams section ────────────────────────────────
+  .exams-section {
+    margin-bottom: 1.25rem;
+  }
+
+  .section-heading {
+    display: block;
+    font-family: $font-headline;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $on-surface-var;
+    margin-bottom: 0.75rem;
+
+    .optional {
+      font-weight: 400;
+      color: #94a3b8;
+      font-size: 0.72rem;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .promo-locked-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-weight: 600;
+      color: #d97706;
+      font-size: 0.7rem;
+      text-transform: none;
+      letter-spacing: 0;
+      background: rgba(#f59e0b, 0.1);
+      border: 1px solid rgba(#f59e0b, 0.3);
+      border-radius: 999px;
+      padding: 0.1rem 0.5rem;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+
+      i { font-size: 0.65rem; }
+    }
+  }
+
+  .exam-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .exam-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0.75rem;
+    border-radius: 10px;
+    transition: background 0.15s;
+    margin: 0 -0.75rem;
+
+    &:hover { background: $surface-low; }
+
+    .exam-info {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .exam-code {
+      font-size: 0.68rem;
+      font-weight: 600;
+      font-family: monospace;
+      background: #ede9fe;
+      color: #6d28d9;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .exam-name {
+      font-size: 0.875rem;
+      color: $on-surface;
+      font-weight: 500;
+    }
+
+    .exam-price {
+      font-family: $font-headline;
+      font-weight: 700;
+      color: $primary;
+      font-size: 0.9rem;
+    }
+
+    &.empty {
+      color: #94a3b8;
+      font-size: 0.85rem;
+      padding: 0.5rem 0;
+      &:hover { background: transparent; }
+    }
+  }
+
+  // ── Totals ───────────────────────────────────────
+  .totals-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1rem 0;
+    margin-top: 0.5rem;
+    border-top: 1px solid $outline-var;
+    align-items: flex-end;
+
+    // Right-aligned editorial column (64 wide)
+    width: 100%;
+  }
+
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    width: 60%;
+    min-width: 220px;
+    align-self: flex-end;
+    font-size: 0.85rem;
+
+    .total-label { color: $on-surface-var; }
+    .total-value { color: $on-surface; font-weight: 500; }
+
+    &.discount {
+      .total-label, .total-value { color: $error; }
+    }
+
+    &.previously-paid {
+      .total-label { color: #64748b; display: flex; align-items: center; gap: 0.25rem; }
+      .total-value { color: #64748b; }
+      .paid-amount { color: #22c55e; font-weight: 700; }
+    }
+
+    &.grand {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid $outline-var;
+
+      .total-label {
+        font-family: $font-headline;
+        font-weight: 800;
+        font-size: 0.95rem;
+        color: $on-surface;
+      }
+      .grand-amount {
+        font-family: $font-headline;
+        font-weight: 800;
+        font-size: 1.4rem;
+        color: $primary;
+      }
+
+      // When partial payment exists: show grand total smaller, not the focus
+      &.has-partial {
+        margin-top: 0.3rem;
+        padding-top: 0.3rem;
+        .total-label { font-weight: 600; font-size: 0.82rem; color: $on-surface-var; font-family: $font-body; }
+        .grand-amount { font-size: 0.95rem; color: $on-surface-var; font-weight: 600; }
+      }
+    }
+
+    // Saldo restante — highlighted in amber to draw attention
+    &.remaining {
+      margin-top: 0.45rem;
+      padding-top: 0.45rem;
+      border-top: 2px dashed rgba(#f59e0b, 0.35);
+
+      .total-label {
+        font-family: $font-headline;
+        font-weight: 800;
+        font-size: 0.95rem;
+        color: $on-surface;
+      }
+      .remaining-amount {
+        font-family: $font-headline;
+        font-weight: 800;
+        font-size: 1.4rem;
+        color: #d97706; // Amber-600
+      }
+    }
+  }
+
+
+  // ── Form sections ────────────────────────────────
+  .form-section {
+    margin-top: 1.25rem;
+  }
+
+  // ── Payment type cards ───────────────────────────
+  .payment-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+
+    .payment-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1.1rem 1.25rem;
+      background: $surface-container;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+
+      input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      &:hover {
+        background: $surface-high;
+      }
+
+      &.selected {
+        border-color: $primary;
+        background: #fff;
+        box-shadow: 0 2px 12px rgba($primary, 0.12);
+      }
+
+      .card-badge {
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: $primary;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .card-title {
+        font-family: $font-headline;
+        font-weight: 800;
+        font-size: 1.1rem;
+        color: $on-surface;
+      }
+
+      .card-amount {
+        font-family: $font-headline;
+        font-weight: 700;
+        font-size: 1rem;
+        color: $primary-dim;
+        margin-top: 0.25rem;
+      }
+    }
+  }
+
+  // ── Paying now row ───────────────────────────────
+  .paying-now-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba($primary, 0.06);
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    margin-top: 1.1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $on-surface;
+
+    .paying-now-amount {
+      font-family: $font-headline;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: $primary;
+    }
+  }
+
+  // ── Dropdown override ────────────────────────────
+  ::ng-deep {
+    .p-dropdown {
+      width: 100% !important;
+      border-radius: 10px !important;
+      background: $surface-high !important;
+      border: none !important;
+
+      &:not(.p-disabled).p-focus {
+        box-shadow: 0 0 0 2px rgba($primary, 0.2) !important;
+      }
+
+      .p-dropdown-label {
+        padding: 0.75rem 1rem !important;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: $on-surface;
+      }
+    }
+  }
+
+  // ── Actions row ──────────────────────────────────
+  .actions-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.25rem;
+    margin-top: 1rem;
+    border-top: 1px solid $outline-var;
+
+    .right-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    ::ng-deep {
+      .cancel-btn.p-button {
+        color: $primary !important;
+        background: transparent !important;
+        border: none !important;
+        font-size: 0.875rem;
+        font-weight: 700;
+        padding: 0.65rem 1rem !important;
+        border-radius: 8px !important;
+        &:hover { background: rgba($primary, 0.06) !important; }
+      }
+
+      .print-btn.p-button {
+        border-radius: 10px !important;
+        font-weight: 700;
+        padding: 0.65rem 1.4rem !important;
+        font-size: 0.875rem;
+        border-color: $primary !important;
+        color: $primary !important;
+      }
+
+      .submit-btn.p-button {
+        background: linear-gradient(135deg, $primary 0%, $primary-dim 100%) !important;
+        border: none !important;
+        border-radius: 10px !important;
+        font-family: $font-headline !important;
+        font-weight: 700 !important;
+        font-size: 0.9rem !important;
+        padding: 0.75rem 1.75rem !important;
+        box-shadow: 0 4px 16px rgba($primary, 0.25) !important;
+        transition: transform 0.15s, box-shadow 0.15s !important;
+        color: #fff !important;
+
+        &:not(:disabled):hover {
+          transform: scale(1.02);
+          box-shadow: 0 6px 20px rgba($primary, 0.35) !important;
+        }
+        &:active { transform: scale(0.97); }
+      }
+    }
+  }
+
+  // ── Empty state ──────────────────────────────────
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #94a3b8;
+    .empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; display: block; }
+    p { font-size: 0.9rem; }
+  }
+}

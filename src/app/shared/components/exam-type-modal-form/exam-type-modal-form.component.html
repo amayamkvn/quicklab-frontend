@@ -1,0 +1,74 @@
+<form [formGroup]="examForm" (ngSubmit)="onSubmit()" class="modal-form">
+    <div class="form-section-title">Información Básica</div>
+
+
+    <div class="form-field">
+        <label for="name">Nombre <span class="required">*</span></label>
+        <input pInputText id="name" formControlName="name" placeholder="Ingrese el nombre del tipo de examen" />
+        <small class="error" *ngIf="examForm.get('name')?.invalid && examForm.get('name')?.touched">
+            El nombre es requerido
+        </small>
+    </div>
+
+    <div class="form-field">
+        <label for="categoryId">Categoría <span class="required">*</span></label>
+        <p-dropdown id="categoryId" [options]="categories" formControlName="categoryId" 
+            placeholder="Seleccione una categoría" optionLabel="label" optionValue="value" 
+            styleClass="w-full" appendTo="body" [showClear]="true" [loading]="categoriesLoading">
+        </p-dropdown>
+        <small class="error" *ngIf="examForm.get('categoryId')?.invalid && examForm.get('categoryId')?.touched">
+            La categoría es requerida
+        </small>
+    </div>
+
+    <div class="form-field">
+        <label for="price">Precio <span class="required">*</span></label>
+        <div class="p-inputgroup">
+            <span class="p-inputgroup-addon">L</span>
+            <input pInputText id="price" type="number" formControlName="price"
+                step="0.01" min="0" placeholder="0.00" class="w-full" />
+        </div>
+        <small class="error" *ngIf="examForm.get('price')?.invalid && examForm.get('price')?.touched">
+            El precio es requerido
+        </small>
+    </div>
+
+    <div class="form-section-title">Detalles Clínicos</div>
+
+    <div class="form-field">
+        <label for="sample">Muestra Requerida</label>
+        <input pInputText id="sample" formControlName="sample" placeholder="Ej: Sangre, Orina, etc." />
+    </div>
+
+    <div class="form-field">
+        <label for="normalValues">Valores Normales</label>
+        <textarea pInputTextarea id="normalValues" formControlName="normalValues" rows="2"
+            placeholder="Ingrese los valores de referencia (opcional)"></textarea>
+    </div>
+
+    <div class="form-field">
+        <label for="unit">Unidad de Medida</label>
+        <input pInputText id="unit" formControlName="unit" placeholder="Ej: mg/dL, g/L, %, etc. (opcional)" />
+    </div>
+
+    <div class="form-field">
+        <label for="description">Descripción</label>
+        <textarea pInputTextarea id="description" formControlName="description" rows="2"
+            placeholder="Información adicional (opcional)"></textarea>
+    </div>
+
+    <div class="form-field">
+        <label for="isActive">Estado <span class="required">*</span></label>
+        <p-dropdown id="isActive" [options]="statusOptions" formControlName="isActive" optionLabel="label" optionValue="value"
+            styleClass="w-full" appendTo="body">
+        </p-dropdown>
+    </div>
+
+    <!-- Acciones -->
+    <div class="form-actions">
+        <button pButton type="button" label="Cancelar" class="p-button-outlined p-button-secondary"
+            (click)="onCancel()"></button>
+        <button pButton type="submit" [label]="isEditMode ? 'Actualizar Examen' : 'Guardar Examen'"
+            [loading]="loading" class="p-button-primary"></button>
+    </div>
+</form>

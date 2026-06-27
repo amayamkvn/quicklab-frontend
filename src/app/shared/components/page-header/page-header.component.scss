@@ -1,0 +1,201 @@
+// Header Section
+.dashboard-header {
+  background: linear-gradient(135deg, #1a3a52 0%, #4a90c8 100%);
+  color: #ffffff;
+  padding: 2.5rem 2rem 3rem 2rem;
+  margin: 0;
+  border-radius: 1.25rem;
+  position: fixed;
+  top: 1rem;
+  left: calc(280px + 1.5rem); // Default for desktop
+  right: 1.5rem;
+  z-index: 999;
+  background-clip: padding-box;
+
+  // Cubrir el espacio superior para evitar que se vea contenido al hacer scroll
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: calc(280px + 1.5rem);
+    right: 1.5rem;
+    height: 1rem;
+    background: transparent;
+    z-index: 998;
+    pointer-events: none;
+  }
+}
+
+// Responsive: ajustar el pseudo-elemento en móvil
+@media (max-width: 768px) {
+  .dashboard-header {
+    &::before {
+      left: 1rem;
+      right: 1rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header {
+    &::before {
+      left: 0.75rem;
+      right: 0.75rem;
+    }
+  }
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.header-text {
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+    color: #ffffff;
+
+    // Detalle en salmon
+    &::after {
+      content: '';
+      display: block;
+      width: 77px;
+      height: 3px;
+      background: #e85d5d;
+      margin-top: 0.75rem;
+      border-radius: 2px;
+    }
+  }
+
+  p {
+    font-size: 1rem;
+    margin: 0;
+    color: #d4e1f9;
+  }
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  &.primary {
+    background-color: #e85d5d;
+    color: white;
+
+    &:hover {
+      background-color: #dc4545;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(232, 93, 93, 0.4);
+    }
+  }
+
+  &.secondary {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+
+    i {
+      color: #ffffff;
+    }
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 1024px) {
+  // No changes needed for grid here as it's card specific
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    padding: 2rem 1.5rem 2.5rem 1.5rem;
+    left: 1rem;
+    right: 1rem;
+    top: 0.75rem;
+
+    &::after {
+      width: 40px;
+      height: 40px;
+      right: 1rem;
+    }
+  }
+
+  .header-content {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .header-text {
+    h1 {
+      font-size: 1.75rem;
+
+      &::after {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+  }
+
+  .header-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .action-btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header {
+    padding: 1.5rem 1rem 2rem 1rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    top: 0.5rem;
+  }
+
+  .header-text h1 {
+    font-size: 1.5rem;
+  }
+
+  .header-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .action-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

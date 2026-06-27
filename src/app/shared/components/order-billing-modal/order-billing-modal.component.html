@@ -1,0 +1,177 @@
+<p-toast position="top-center" [baseZIndex]="20000"></p-toast>
+<div class="billing-modal">
+
+  <!-- Loading skeleton -->
+  <ng-container *ngIf="loading">
+    <div class="skeleton-wrap">
+      <p-skeleton width="60%" height="1.2rem" styleClass="mb-3"></p-skeleton>
+      <p-skeleton width="100%" height="5rem" styleClass="mb-3"></p-skeleton>
+      <p-skeleton width="100%" height="3rem" styleClass="mb-3"></p-skeleton>
+      <p-skeleton width="100%" height="8rem"></p-skeleton>
+    </div>
+  </ng-container>
+
+  <!-- Main Content -->
+  <ng-container *ngIf="!loading && order">
+
+    <!-- ── Paid Banner ──────────────────────────── -->
+    <div class="paid-banner" *ngIf="isFullyPaid">
+      <i class="pi pi-check-circle"></i>
+      <span>Esta orden ya está pagada al 100%. Puede imprimir la factura.</span>
+    </div>
+
+    <!-- ── Order Info Row ──────────────────────── -->
+    <div class="order-info-chip">
+      <i class="pi pi-file-o"></i>
+      <span>ORDEN&nbsp;<strong>#{{ order.orderNumber }}</strong></span>
+      <p-tag [value]="getPaymentLabel(order.paymentStatus)"
+             [severity]="getPaymentSeverity(order.paymentStatus)" styleClass="ml-2"></p-tag>
+    </div>
+
+    <!-- ── Patient Info Card ───────────────────── -->
+    <div class="patient-card" *ngIf="order.patient">
+      <div class="patient-field">
+        <span class="field-label">Paciente</span>
+        <span class="field-value">{{ order.patient.firstName }} {{ order.patient.lastName }}</span>
+      </div>
+      <div class="patient-field">
+        <span class="field-label">Identificación</span>
+        <span class="field-value">{{ order.patient.documentNumber }}</span>
+      </div>
+    </div>
+
+    <!-- ── Exams List ──────────────────────────── -->
+    <div class="exams-section">
+      <h3 class="section-heading">Detalle de Análisis</h3>
+      <div class="exam-rows">
+        <div class="exam-row" *ngFor="let oe of order.orderExams">
+          <div class="exam-info">
+            <span class="exam-code">{{ oe.examType?.code || '—' }}</span>
+            <span class="exam-name">{{ oe.examType?.name || '—' }}</span>
+          </div>
+          <span class="exam-price">L {{ oe.price | number:'1.2-2' }}</span>
+        </div>
+        <div class="exam-row empty" *ngIf="!order.orderExams?.length">
+          <span>Sin exámenes en esta orden</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Totals ──────────────────────────────── -->
+    <div class="totals-section">
+      <div class="total-row">
+        <span class="total-label">Subtotal</span>
+        <span class="total-value">L {{ subtotal | number:'1.2-2' }}</span>
+      </div>
+      <div class="total-row discount" *ngIf="discountAmount > 0">
+        <span class="total-label">Descuento</span>
+        <span class="total-value">-L {{ discountAmount | number:'1.2-2' }}</span>
+      </div>
+      <!-- Total de la factura -->
+      <div class="total-row grand" [class.has-partial]="previouslyPaid > 0">
+        <span class="total-label">Total Factura</span>
+        <span class="grand-amount">L {{ total | number:'1.2-2' }}</span>
+      </div>
+      <!-- Desglose de pago parcial -->
+      <ng-container *ngIf="previouslyPaid > 0">
+        <div class="total-row previously-paid">
+          <span class="total-label">
+            <i class="pi pi-check-circle" style="color:#22c55e;margin-right:4px"></i>
+            Ya pagado (50%)
+          </span>
+          <span class="total-value paid-amount">L {{ previouslyPaid | number:'1.2-2' }}</span>
+        </div>
+        <div class="total-row remaining">
+          <span class="total-label">Saldo a pagar</span>
+          <span class="grand-amount remaining-amount">L {{ remainingAmount | number:'1.2-2' }}</span>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- ── Payment Form (only if not fully paid) ── -->
+    <ng-container *ngIf="!isFullyPaid">
+
+      <!-- Promotion dropdown -->
+      <div class="form-section">
+        <label class="section-heading" for="promo">
+          Descuento / Promoción
+          <span class="optional" *ngIf="!isPromotionLocked">(opcional)</span>
+          <span class="promo-locked-badge" *ngIf="isPromotionLocked">
+            <i class="pi pi-lock"></i> Descuento aplicado
+          </span>
+        </label>
+        <p-dropdown [options]="promotions" [(ngModel)]="selectedPromotionId"
+                    (ngModelChange)="onPromotionChange()"
+                    [placeholder]="discountAmount > 0 ? '' : 'Sin descuento'"
+                    [showClear]="false"
+                    [disabled]="isPromotionLocked"
+                    optionLabel="label" optionValue="value"
+                    styleClass="w-full" appendTo="body" inputId="promo"></p-dropdown>
+      </div>
+
+      <!-- Payment type cards -->
+      <div class="form-section">
+        <label class="section-heading">Tipo de Pago</label>
+        <div class="payment-cards">
+          <label class="payment-card" *ngFor="let opt of paymentOptions"
+                 [class.selected]="paymentPercent === opt.value">
+            <input type="radio" name="paymentPercent" [value]="opt.value"
+                   [(ngModel)]="paymentPercent" (ngModelChange)="onPaymentPercentChange()" />
+            <span class="card-badge">{{ opt.badge }}</span>
+            <span class="card-title">{{ opt.label }}</span>
+            <span class="card-amount">L {{ opt.amount | number:'1.2-2' }}</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Payment method -->
+      <div class="form-section">
+        <label class="section-heading" for="method">Método de Pago</label>
+        <div class="select-wrapper">
+          <p-dropdown [options]="paymentMethods" [(ngModel)]="paymentMethod"
+                      optionLabel="label" optionValue="value"
+                      styleClass="w-full" appendTo="body" inputId="method"></p-dropdown>
+        </div>
+      </div>
+
+    </ng-container>
+
+    <!-- ── Paying Now Summary ──────────────────── -->
+    <div class="paying-now-row" *ngIf="!isFullyPaid">
+      <span>Pagando ahora</span>
+      <span class="paying-now-amount">L {{ payingNow | number:'1.2-2' }}</span>
+    </div>
+
+    <!-- ── Actions ────────────────────────────── -->
+    <div class="actions-row">
+      <button pButton type="button" label="Cancelar"
+              class="p-button-text p-button-secondary cancel-btn"
+              (click)="close()"></button>
+
+      <div class="right-actions">
+        <!-- Print button: visible as soon as ANY payment has been made -->
+        <button *ngIf="hasAnyPayment" pButton type="button"
+                [label]="isFullyPaid ? 'Imprimir Factura' : 'Imprimir Comprobante'"
+                icon="pi pi-print"
+                class="p-button-outlined print-btn"
+                (click)="printInvoice()"></button>
+
+        <button *ngIf="!isFullyPaid" pButton type="button"
+                [label]="previouslyPaid > 0 ? 'Registrar Saldo Restante' : (paymentPercent === 100 ? 'Registrar Pago Completo' : 'Registrar Abono 50%')"
+                icon="pi pi-dollar"
+                [loading]="saving"
+                class="submit-btn"
+                (click)="onSubmit()"></button>
+      </div>
+    </div>
+
+  </ng-container>
+
+  <!-- Not found -->
+  <ng-container *ngIf="!loading && !order">
+    <div class="empty-state">
+      <i class="pi pi-file empty-icon"></i>
+      <p>No se encontró la orden.</p>
+    </div>
+  </ng-container>
+</div>

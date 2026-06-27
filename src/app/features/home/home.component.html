@@ -1,0 +1,45 @@
+<!-- Dashboard Container -->
+<div class="page-container" style="padding-top: 190px;">
+
+  <!-- Header Section -->
+  <app-page-header title="Panel principal" subtitle="Resumen y accesos rápidos"></app-page-header>
+
+  <!-- Dashboard Cards Grid -->
+  <div class="dashboard-cards">
+    <div class="cards-grid">
+
+      <!-- Dynamic Cards from Navigation Service -->
+      <div *ngFor="let card of dashboardCards" class="dashboard-card"
+        (click)="onCardClick(card)">
+
+        <!-- Card accent corner -->
+        <div class="card-accent"></div>
+
+        <!-- Top row: icon + arrow -->
+        <div class="card-top">
+          <div class="card-icon-wrap">
+            <i [class]="card.icon"></i>
+          </div>
+          <div class="card-arrow">
+            <i class="pi pi-arrow-up-right"></i>
+          </div>
+        </div>
+
+        <!-- Card body -->
+        <div class="card-body">
+          <h3 class="card-title">{{ card.title }}</h3>
+          <p class="card-desc">{{ getCardDescription(card.title) }}</p>
+        </div>
+
+        <!-- Metric row -->
+        <div class="card-metric">
+          <span class="metric-number" [innerHTML]="card.value"></span>
+          <span class="metric-label">{{ getMetricLabel(card.title) }}</span>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>

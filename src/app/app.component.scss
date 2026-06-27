@@ -1,0 +1,15 @@
+// Estilos para asegurar que el toast sea visible
+::ng-deep {
+    .custom-toast {
+        z-index: 999999 !important;
+
+        .p-toast-message-content {
+            pointer-events: auto;
+        }
+    }
+
+    // Asegurar que el toast container esté por encima de todo
+    .p-toast {
+        z-index: 999999 !important;
+    }
+}

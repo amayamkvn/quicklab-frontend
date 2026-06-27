@@ -1,0 +1,743 @@
+/* ===========================
+   Custom Variables - Paleta del Laboratorio MC
+   Basada en el logo corporativo
+   =========================== */
+:root {
+  /* Brand Colors */
+  --lab-navy: #1a3a52;
+  --lab-blue: #4a90c8;
+  --lab-blue-light: #6ba6d6;
+  --lab-salmon: #e85d5d;
+  --lab-salmon-light: #f07b7b;
+  --lab-white: #ffffff;
+
+  --danger-color: #ef4444;
+  /* Rojo para errores */
+  --info-color: var(--lab-blue);
+  /* Azul del lab para información */
+
+  /* Colores de fondo - Predominantemente blanco */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
+
+  /* Texto */
+  --text-primary: #1e293b;
+  /* Casi negro para texto principal */
+  --text-secondary: #64748b;
+  /* Gris para texto secundario */
+  --text-disabled: #cbd5e1;
+  /* Gris claro para deshabilitado */
+  --text-on-primary: #ffffff;
+  /* Texto sobre fondo azul */
+  --text-on-salmon: #ffffff;
+  /* Texto sobre fondo salmón */
+
+  /* Bordes */
+  --border-color: #e2e8f0;
+  --border-color-light: #f1f5f9;
+  --border-radius: 6px;
+  --border-radius-sm: 4px;
+  --border-radius-lg: 8px;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 2px 0 rgba(26, 58, 82, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(26, 58, 82, 0.1), 0 2px 4px -1px rgba(26, 58, 82, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(26, 58, 82, 0.1), 0 4px 6px -2px rgba(26, 58, 82, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(26, 58, 82, 0.1), 0 10px 10px -5px rgba(26, 58, 82, 0.04);
+
+  /* Espaciado */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  /* Layout */
+  --sidebar-width: 250px;
+  --header-height: 60px;
+  --footer-height: 50px;
+}
+
+/* ===========================
+   Reset y Base Styles
+   =========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+}
+
+app-root {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===========================
+   Utilidades Personalizadas
+   =========================== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.card {
+  background: var(--bg-primary);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--border-color);
+
+  h1,
+  h2 {
+    margin: 0;
+    color: var(--text-primary);
+  }
+}
+
+/* Textos de ayuda */
+.help-text {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-top: var(--spacing-xs);
+}
+
+/* Estados */
+.text-success {
+  color: var(--success-color) !important;
+}
+
+.text-warning {
+  color: var(--warning-color) !important;
+}
+
+.text-danger {
+  color: var(--danger-color) !important;
+}
+
+.text-info {
+  color: var(--info-color) !important;
+}
+
+/* Badges personalizados con colores del laboratorio */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: var(--border-radius-sm);
+
+  &.badge-primary {
+    background-color: var(--lab-blue);
+    color: white;
+  }
+
+  &.badge-secondary {
+    background-color: var(--lab-salmon);
+    color: white;
+  }
+
+  &.badge-success {
+    background-color: var(--success-color);
+    color: white;
+  }
+
+  &.badge-warning {
+    background-color: var(--warning-color);
+    color: white;
+  }
+
+  &.badge-danger {
+    background-color: var(--danger-color);
+    color: white;
+  }
+
+  &.badge-info {
+    background-color: var(--lab-blue);
+    color: white;
+  }
+
+  &.badge-navy {
+    background-color: var(--lab-navy);
+    color: white;
+  }
+}
+
+/* ===========================
+   Estilos específicos del Laboratorio
+   =========================== */
+
+/* Logo y branding */
+.lab-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+
+  img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+
+  .lab-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--lab-navy);
+  }
+}
+
+/* Botones con colores del laboratorio */
+.btn-lab-primary {
+  background-color: var(--lab-blue);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+
+  &:hover {
+    background-color: var(--lab-blue-light);
+    box-shadow: var(--shadow-md);
+  }
+
+  &:active {
+    background-color: var(--lab-navy);
+  }
+}
+
+.btn-lab-secondary {
+  background-color: var(--lab-salmon);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+
+  &:hover {
+    background-color: var(--lab-salmon-light);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.btn-lab-outline {
+  background-color: transparent;
+  color: var(--lab-blue);
+  border: 2px solid var(--lab-blue);
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+
+  &:hover {
+    background-color: var(--lab-blue);
+    color: white;
+  }
+}
+
+/* Cards especiales */
+.lab-card {
+  background: var(--bg-primary);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  border-left: 4px solid var(--lab-blue);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  &.salmon-accent {
+    border-left-color: var(--lab-salmon);
+  }
+
+  &.navy-accent {
+    border-left-color: var(--lab-navy);
+  }
+}
+
+/* Headers con gradiente del lab */
+.lab-header {
+  background: linear-gradient(135deg, var(--lab-navy) 0%, var(--lab-blue) 100%);
+  color: white;
+  padding: var(--spacing-xl);
+  border-radius: var(--border-radius-lg);
+  margin-bottom: var(--spacing-lg);
+
+  h1,
+  h2,
+  h3 {
+    color: white;
+    margin: 0;
+  }
+}
+
+/* Iconos destacados */
+.icon-lab-primary {
+  color: var(--lab-blue);
+}
+
+.icon-lab-secondary {
+  color: var(--lab-salmon);
+}
+
+.icon-lab-navy {
+  color: var(--lab-navy);
+}
+
+/* Estados de orden/resultados */
+.status-pending {
+  color: var(--warning-color);
+}
+
+.status-processing {
+  color: var(--lab-blue);
+}
+
+.status-completed {
+  color: var(--success-color);
+}
+
+.status-cancelled {
+  color: var(--danger-color);
+}
+
+.status-delivered {
+  color: var(--lab-navy);
+}
+
+/* ===========================
+   Responsive
+   =========================== */
+@media (max-width: 768px) {
+  :root {
+    --sidebar-width: 0;
+  }
+
+  .container {
+    padding: 0 var(--spacing-sm);
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+}
+
+/* ===========================
+   Animaciones
+   =========================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* ===========================
+   Scrollbar personalizado
+   =========================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-secondary);
+  border-radius: 4px;
+
+  &:hover {
+    background: var(--text-primary);
+  }
+}
+
+/* ===========================
+   PrimeNG Overlay Panels (appendTo="body")
+   Applies globally because these are rendered outside the component
+   =========================== */
+.p-autocomplete-panel .p-autocomplete-items .p-autocomplete-item,
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item {
+  padding: 0.65rem 0.9rem;
+}
+
+/* Patient autocomplete item layout */
+.p-autocomplete-panel .p-autocomplete-items .p-autocomplete-item .flex {
+  display: flex !important;
+}
+
+/* Exam dropdown item — name + price separated */
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item>div {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  gap: 1.5rem;
+}
+
+/* ===========================
+   PrimeNG Toast - Estilos Modernos
+   =========================== */
+::ng-deep {
+  .p-toast {
+    .p-toast-message {
+      margin: 0 0 1rem 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      border-radius: 12px;
+      border: none;
+      padding: 1rem 1.25rem;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+
+      &:hover {
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .p-toast-message-content {
+        padding: 0;
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .p-toast-message-icon {
+        flex-shrink: 0;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.125rem;
+        font-weight: 600;
+      }
+
+      .p-toast-message-text {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+
+        .p-toast-summary {
+          font-weight: 600;
+          font-size: 1rem;
+          line-height: 1.5;
+          margin: 0;
+        }
+
+        .p-toast-detail {
+          font-size: 0.875rem;
+          line-height: 1.5;
+          margin: 0;
+          opacity: 0.9;
+        }
+      }
+
+      .p-toast-icon-close {
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        flex-shrink: 0;
+
+        &:hover {
+          background-color: rgba(0, 0, 0, 0.1);
+          transform: scale(1.1);
+        }
+      }
+
+      // Estilos específicos por tipo
+      &.p-toast-message-success {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+
+        .p-toast-message-icon {
+          background-color: rgba(255, 255, 255, 0.2);
+          color: white;
+        }
+      }
+
+      &.p-toast-message-error {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+
+        .p-toast-message-icon {
+          background-color: rgba(255, 255, 255, 0.2);
+          color: white;
+        }
+      }
+
+      &.p-toast-message-warn {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        color: white;
+
+        .p-toast-message-icon {
+          background-color: rgba(255, 255, 255, 0.2);
+          color: white;
+        }
+      }
+
+      &.p-toast-message-info {
+        background: linear-gradient(135deg, var(--lab-blue) 0%, var(--lab-navy) 100%);
+        color: white;
+
+        .p-toast-message-icon {
+          background-color: rgba(255, 255, 255, 0.2);
+          color: white;
+        }
+      }
+    }
+
+    // Animaciones
+    .p-toast-message-enter {
+      animation: toastSlideIn 0.3s ease-out;
+    }
+
+    .p-toast-message-leave {
+      animation: toastSlideOut 0.25s ease-in;
+    }
+  }
+}
+
+// Animaciones para los toasts
+@keyframes toastSlideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* ===========================
+   Toast always above dialog masks
+   =========================== */
+.p-toast {
+  z-index: 999999 !important;
+}
+
+/* =====================================================
+   CATALOG & TRAY GLOBAL STYLES (Moved from catalogs)
+   ===================================================== */
+$tray-primary: #316190;
+$tray-primary-dim: #235583;
+$tray-on-primary: #f5f8ff;
+$tray-surface-container-lowest: #ffffff;
+$tray-outline-var: #a9b4b9;
+$tray-on-surface-var: #566166;
+
+.tray-wrapper {
+  width: 100%;
+  margin-top: 1.5rem;
+  background-color: $tray-surface-container-lowest;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 40px rgba(42, 52, 57, 0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tray-top-content {
+  padding: 1rem 2rem 2rem 2rem;
+}
+
+.tray-tabs {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  border-bottom: 1px solid rgba($tray-outline-var, 0.25);
+
+  .tray-tab {
+    padding: 1rem 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $tray-on-surface-var;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+
+    &:hover {
+      color: $tray-primary;
+    }
+
+    &.active {
+      font-weight: 700;
+      color: $tray-primary;
+      border-bottom-color: $tray-primary;
+    }
+
+    i {
+      font-size: 1rem;
+    }
+  }
+
+  .tray-spacer {
+    flex: 1;
+  }
+}
+
+.btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: $tray-primary;
+  color: $tray-on-primary;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  &:hover {
+    background-color: $tray-primary-dim;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  i {
+    font-size: 1.125rem;
+  }
+}
+
+.table-container {
+  flex-grow: 1;
+  overflow-x: auto;
+
+  ::ng-deep .table-wrapper {
+    width: 100% !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+
+  ::ng-deep .p-datatable-header {
+    padding: 1.25rem 2rem !important;
+    border: none !important;
+  }
+
+  ::ng-deep .p-datatable {
+    .p-datatable-thead>tr>th {
+      padding: 1rem 2rem !important;
+    }
+
+    .p-datatable-tbody>tr>td {
+      padding: 1.25rem 2rem !important;
+    }
+  }
+}
+
+/* =====================================================
+   SEARCH BAR STYLES
+   ===================================================== */
+.p-input-icon-left {
+  width: 100%;
+  max-width: 320px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  i {
+    position: absolute;
+    color: #94a3b8;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  input {
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s;
+    background-color: #f8fafc;
+    width: 27rem;
+    padding-left: 2.5rem;
+    /* ensure text does not overlap with icon */
+
+    &:focus {
+      border-color: var(--lab-blue);
+      box-shadow: 0 0 0 2px rgba(74, 144, 200, 0.1);
+      background-color: #ffffff;
+    }
+  }
+}

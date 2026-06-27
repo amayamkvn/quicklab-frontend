@@ -1,0 +1,108 @@
+<form [formGroup]="patientForm" (ngSubmit)="onSubmit()" class="modal-form">
+
+    <!-- Sección: Datos Personales -->
+    <div class="form-section-title">Datos Personales</div>
+
+    <div class="form-field">
+        <label for="firstName">Nombres <span class="required">*</span></label>
+        <input pInputText id="firstName" formControlName="firstName" placeholder="Ingrese el nombre completo" />
+        <small class="error" *ngIf="patientForm.get('firstName')?.invalid && patientForm.get('firstName')?.touched">
+            El nombre es requerido
+        </small>
+    </div>
+
+    <div class="form-field">
+        <label for="lastName">Apellidos <span class="required">*</span></label>
+        <input pInputText id="lastName" formControlName="lastName" placeholder="Ingrese los apellidos" />
+        <small class="error" *ngIf="patientForm.get('lastName')?.invalid && patientForm.get('lastName')?.touched">
+            Los apellidos son requeridos
+        </small>
+    </div>
+
+    <div class="form-field">
+        <label for="documentNumber">Documento / Cédula <span class="required">*</span></label>
+        <input pInputText id="documentNumber" formControlName="documentNumber" placeholder="Ej: 1234567890" />
+        <small class="error"
+            *ngIf="patientForm.get('documentNumber')?.invalid && patientForm.get('documentNumber')?.touched">
+            El número de documento es requerido
+        </small>
+    </div>
+
+    <div class="form-field">
+        <label for="gender">Género <span class="required">*</span></label>
+        <p-dropdown id="gender" [options]="genders" formControlName="gender" optionLabel="label" optionValue="value"
+            placeholder="Seleccione el género" styleClass="w-full" [showClear]="false" appendTo="body">
+        </p-dropdown>
+        <small class="error" *ngIf="patientForm.get('gender')?.invalid && patientForm.get('gender')?.touched">
+            El género es requerido
+        </small>
+    </div>
+
+    <div class="form-field">
+        <label for="birthDate">Fecha de Nacimiento <span class="required">*</span></label>
+        <p-calendar id="birthDate" formControlName="birthDate" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa"
+            styleClass="w-full" [showButtonBar]="true" appendTo="body">
+        </p-calendar>
+        <small class="error" *ngIf="patientForm.get('birthDate')?.invalid && patientForm.get('birthDate')?.touched">
+            La fecha de nacimiento es requerida
+        </small>
+    </div>
+
+    <!-- Sección: Contacto -->
+    <div class="form-section-title">Contacto</div>
+
+    <div class="form-field">
+        <label for="phone">Teléfono</label>
+        <p-inputMask id="phone" formControlName="phone" mask="9999-9999" placeholder="1234-5678"
+            styleClass="w-full"></p-inputMask>
+    </div>
+
+    <div class="form-field">
+        <label for="email">Correo Electrónico</label>
+        <input pInputText id="email" formControlName="email" type="email" placeholder="correo@ejemplo.com" />
+    </div>
+
+    <div class="form-field">
+        <label for="address">Dirección</label>
+        <textarea pInputTextarea id="address" formControlName="address" rows="2"
+            placeholder="Dirección completa"></textarea>
+    </div>
+
+    <div class="form-field">
+        <label for="emergencyContact">Contacto de Emergencia</label>
+        <input pInputText id="emergencyContact" formControlName="emergencyContact"
+            placeholder="Nombre completo del contacto" />
+    </div>
+
+    <div class="form-field">
+        <label for="emergencyPhone">Teléfono de Emergencia</label>
+        <p-inputMask id="emergencyPhone" formControlName="emergencyPhone" mask="9999-9999" placeholder="1234-5678"
+            styleClass="w-full"></p-inputMask>
+    </div>
+
+    <!-- Sección: Información Médica -->
+    <div class="form-section-title">Información Médica</div>
+
+    <div class="form-field">
+        <label for="allergies">Alergias</label>
+        <textarea pInputTextarea id="allergies" formControlName="allergies" rows="2"
+            placeholder="Ej: Penicilina, mariscos..."></textarea>
+    </div>
+
+    <div class="form-field">
+        <label for="medications">Medicamentos o padecimientos</label>
+        <textarea pInputTextarea id="medications" formControlName="medications" rows="2"
+            placeholder="Ej: Aspirina 100mg..."></textarea>
+    </div>
+
+
+
+    <!-- Acciones -->
+    <div class="form-actions">
+        <button pButton type="button" label="Cancelar" class="p-button-outlined p-button-secondary"
+            (click)="onCancel()"></button>
+        <button pButton type="submit" [label]="isEditMode ? 'Actualizar Paciente' : 'Guardar Paciente'"
+            [loading]="loading" class="p-button-primary"></button>
+    </div>
+
+</form>

@@ -1,0 +1,206 @@
+<div class="patient-form-container">
+    <app-page-header [title]="isEditMode ? 'Editar Paciente' : 'Nuevo Paciente'"
+        [subtitle]="isEditMode ? 'Actualice la información del paciente' : 'Complete el formulario para registrar un nuevo paciente'">
+    </app-page-header>
+
+    <div class="form-card">
+        <form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+
+            <!-- Información Personal -->
+            <p-fieldset legend="Información Personal" [toggleable]="false">
+                <div class="p-fluid grid">
+                    <div class="field col-12 md:col-6">
+                        <label for="firstName" class="block mb-2">
+                            <i class="pi pi-user iconForm"></i>
+                            <span>Nombres *</span>
+                        </label>
+                        <input pInputText id="firstName" formControlName="firstName" placeholder="Ingrese el nombre"
+                            class="w-full" />
+                        <small class="p-error"
+                            *ngIf="patientForm.get('firstName')?.invalid && patientForm.get('firstName')?.touched">
+                            <i class="pi pi-exclamation-circle"></i>
+                            <span>El nombre es requerido</span>
+                        </small>
+                    </div>
+
+                    <div class="field col-12 md:col-6">
+                        <label for="lastName" class="block mb-2">
+                            <i class="pi pi-user iconForm"></i>
+                            <span>Apellidos *</span>
+                        </label>
+                        <input pInputText id="lastName" formControlName="lastName" placeholder="Ingrese los apellidos"
+                            class="w-full" />
+                        <small class="p-error"
+                            *ngIf="patientForm.get('lastName')?.invalid && patientForm.get('lastName')?.touched">
+                            <i class="pi pi-exclamation-circle"></i>
+                            <span>El apellido es requerido</span>
+                        </small>
+                    </div>
+
+                    <div class="field col-12 md:col-4">
+                        <label for="documentNumber" class="block mb-2">
+                            <i class="pi pi-id-card iconForm"></i>
+                            <span>Documento / Cédula *</span>
+                        </label>
+                        <input pInputText id="documentNumber" formControlName="documentNumber"
+                            placeholder="Ej: 1234567890" class="w-full" />
+                        <small class="p-error"
+                            *ngIf="patientForm.get('documentNumber')?.invalid && patientForm.get('documentNumber')?.touched">
+                            <i class="pi pi-exclamation-circle"></i>
+                            <span>El documento es requerido</span>
+                        </small>
+                    </div>
+
+                    <div class="field col-12 md:col-4">
+                        <label for="gender" class="block mb-2">
+                            <i class="pi pi-users iconForm"></i>
+                            <span>Género *</span>
+                        </label>
+                        <p-dropdown id="gender" [options]="genders" formControlName="gender" optionLabel="label"
+                            optionValue="value" placeholder="Seleccione el género" styleClass="w-full"
+                            [showClear]="false">
+                        </p-dropdown>
+                        <small class="p-error"
+                            *ngIf="patientForm.get('gender')?.invalid && patientForm.get('gender')?.touched">
+                            <i class="pi pi-exclamation-circle"></i>
+                            <span>El género es requerido</span>
+                        </small>
+                    </div>
+
+                    <div class="field col-12 md:col-4">
+                        <label for="birthDate" class="block mb-2">
+                            <i class="pi pi-calendar iconForm"></i>
+                            <span>Fecha de Nacimiento *</span>
+                        </label>
+                        <p-calendar id="birthDate" formControlName="birthDate" dateFormat="dd/mm/yy" [showIcon]="false"
+                            placeholder="Seleccione la fecha" styleClass="w-full" [showButtonBar]="true">
+                        </p-calendar>
+                        <small class="p-error"
+                            *ngIf="patientForm.get('birthDate')?.invalid && patientForm.get('birthDate')?.touched">
+                            <i class="pi pi-exclamation-circle"></i>
+                            <span>La fecha de nacimiento es requerida</span>
+                        </small>
+                    </div>
+                </div>
+            </p-fieldset>
+
+            <p-divider></p-divider>
+
+            <!-- Información de Contacto -->
+            <p-fieldset legend="Información de Contacto" [toggleable]="false">
+                <div class="p-fluid grid">
+                    <div class="field col-12 md:col-6">
+                        <label for="phone" class="block mb-2">
+                            <i class="pi pi-phone iconForm"></i>
+                            <span>Teléfono</span>
+                        </label>
+                        <p-inputMask id="phone" formControlName="phone" mask="9999-9999" placeholder="1234-5678"
+                            styleClass="w-full">
+                        </p-inputMask>
+                        <small class="text-500 block mt-1">
+                            Formato: 8 dígitos (ej: 1234-5678)
+                        </small>
+                        <small class="p-error"
+                            *ngIf="patientForm.get('phone')?.invalid && patientForm.get('phone')?.touched">
+                            <i class="pi pi-exclamation-circle"></i>
+                            <span>El teléfono debe tener exactamente 8 dígitos</span>
+                        </small>
+                    </div>
+
+                    <div class="field col-12 md:col-6">
+                        <label for="email" class="block mb-2">
+                            <i class="pi pi-envelope iconForm"></i>
+                            <span>Correo Electrónico</span>
+                        </label>
+                        <input pInputText id="email" formControlName="email" type="email"
+                            placeholder="correo@ejemplo.com" class="w-full" />
+                        <small class="p-error"
+                            *ngIf="patientForm.get('email')?.invalid && patientForm.get('email')?.touched">
+                            <i class="pi pi-exclamation-circle"></i>
+                            <span>Email inválido</span>
+                        </small>
+                    </div>
+
+                    <div class="field col-12">
+                        <label for="address" class="block mb-2">
+                            <i class="pi pi-map-marker iconForm"></i>
+                            <span>Dirección</span>
+                        </label>
+                        <textarea pInputTextarea id="address" formControlName="address" rows="3"
+                            placeholder="Ingrese la dirección completa" class="w-full">
+                        </textarea>
+                    </div>
+
+                    <div class="field col-12 md:col-6">
+                        <label for="emergencyContact" class="block mb-2">
+                            <i class="pi pi-user-plus iconForm"></i>
+                            <span>Contacto de Emergencia</span>
+                        </label>
+                        <input pInputText id="emergencyContact" formControlName="emergencyContact"
+                            placeholder="Nombre del contacto" class="w-full" />
+                    </div>
+
+                    <div class="field col-12 md:col-6">
+                        <label for="emergencyPhone" class="block mb-2">
+                            <i class="pi pi-phone iconForm"></i>
+                            <span>Teléfono de Emergencia</span>
+                        </label>
+                        <p-inputMask id="emergencyPhone" formControlName="emergencyPhone" mask="9999-9999"
+                            placeholder="1234-5678" styleClass="w-full">
+                        </p-inputMask>
+                        <small class="text-500 block mt-1">
+                            Formato: 8 dígitos (ej: 1234-5678)
+                        </small>
+                        <small class="p-error"
+                            *ngIf="patientForm.get('emergencyPhone')?.invalid && patientForm.get('emergencyPhone')?.touched">
+                            <i class="pi pi-exclamation-circle"></i>
+                            <span>El teléfono debe tener exactamente 8 dígitos</span>
+                        </small>
+                    </div>
+                </div>
+            </p-fieldset>
+
+            <p-divider></p-divider>
+
+            <!-- Información Médica -->
+            <p-fieldset legend="Información Médica" [toggleable]="false">
+                <div class="p-fluid grid">
+                    <div class="field col-12">
+                        <label for="allergies" class="block mb-2">
+                            Alergias
+                            <i class="pi pi-info-circle"
+                                pTooltip="Indique cualquier alergia conocida a medicamentos, alimentos u otros"
+                                tooltipPosition="right"></i>
+                        </label>
+                        <textarea pInputTextarea id="allergies" formControlName="allergies" rows="2"
+                            placeholder="Ej: Penicilina, mariscos, polen..." class="w-full">
+                        </textarea>
+                    </div>
+
+                    <div class="field col-12">
+                        <label for="medications" class="block mb-2">
+                            Medicamentos o padecimientos
+                            <i class="pi pi-info-circle"
+                                pTooltip="Liste los medicamentos que el paciente está tomando actualmente"
+                                tooltipPosition="right"></i>
+                        </label>
+                        <textarea pInputTextarea id="medications" formControlName="medications" rows="2"
+                            placeholder="Ej: Aspirina 100mg, Metformina 500mg..." class="w-full">
+                        </textarea>
+                    </div>
+
+                </div>
+            </p-fieldset>
+
+            <!-- Botones de Acción -->
+            <div class="form-actions">
+                <button pButton type="button" label="Cancelar" class="p-button-outlined p-button-secondary"
+                    (click)="onCancel()">
+                </button>
+                <button pButton type="submit" [label]="isEditMode ? 'Actualizar Paciente' : 'Guardar Paciente'"
+                    [loading]="loading" class="p-button-primary">
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

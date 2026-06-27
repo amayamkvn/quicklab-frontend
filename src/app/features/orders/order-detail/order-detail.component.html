@@ -1,0 +1,80 @@
+<div class="card" *ngIf="order">
+    <div class="flex justify-content-between align-items-center mb-4">
+        <div class="flex align-items-center gap-3">
+            <button pButton icon="pi pi-arrow-left" class="p-button-text" (click)="goBack()"></button>
+            <h2 class="m-0 text-primary">Orden #{{ order.orderNumber }}</h2>
+            <p-tag [value]="order.status" [severity]="getStatusSeverity(order.status)"></p-tag>
+        </div>
+        <div class="flex gap-2">
+            <button pButton label="Imprimir" icon="pi pi-print" class="p-button-secondary"></button>
+        </div>
+    </div>
+
+    <div class="grid">
+        <!-- Información del Paciente -->
+        <div class="col-12 md:col-6">
+            <p-card header="Paciente">
+                <div class="grid" *ngIf="order.patient">
+                    <div class="col-6 font-bold">Nombre:</div>
+                    <div class="col-6">{{ order.patient.firstName }} {{ order.patient.lastName }}</div>
+
+                    <div class="col-6 font-bold">Documento:</div>
+                    <div class="col-6">{{ order.patient.documentNumber }}</div>
+
+                    <div class="col-6 font-bold">Teléfono:</div>
+                    <div class="col-6">{{ order.patient.phone || 'N/A' }}</div>
+                </div>
+            </p-card>
+        </div>
+
+        <!-- Información de la Orden -->
+        <div class="col-12 md:col-6">
+            <p-card header="Detalles">
+                <div class="grid">
+                    <div class="col-6 font-bold">Fecha Creación:</div>
+                    <div class="col-6">{{ order.createdAt | date:'dd/MM/yyyy HH:mm' }}</div>
+
+                    <div class="col-6 font-bold">Estado Pago:</div>
+                    <div class="col-6">
+                        <p-tag [value]="order.paymentStatus === 'paid' ? 'Pagado' : order.paymentStatus === 'partial' ? 'Parcial' : 'Sin Pago'"
+                            [severity]="order.paymentStatus === 'paid' ? 'success' : order.paymentStatus === 'partial' ? 'warn' : 'danger'"></p-tag>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+
+        <!-- Exámenes -->
+        <div class="col-12 mt-3">
+            <p-card header="Exámenes Solicitados">
+                <p-table [value]="order.orderExams || []" styleClass="p-datatable-sm">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th>Código</th>
+                            <th>Examen</th>
+                            <th>Precio</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-item>
+                        <tr>
+                            <td>{{ item.examType?.code || 'N/A' }}</td>
+                            <td>{{ item.examType?.name || 'N/A' }}</td>
+                            <td>{{ item.price | currency:'HNL':'L ' }}</td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="footer">
+                        <tr>
+                            <td colspan="2" class="text-right font-bold">Total:</td>
+                            <td class="font-bold">{{ order.totalAmount | currency:'HNL':'L ' }}</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </p-card>
+        </div>
+
+        <div class="col-12 mt-3" *ngIf="order.observations">
+            <p-card header="Observaciones">
+                <p>{{ order.observations }}</p>
+            </p-card>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,83 @@
+<form [formGroup]="promotionForm" (ngSubmit)="onSubmit()" class="modal-form">
+
+  <div class="form-section-title">Información del Descuento</div>
+
+  <!-- Nombre -->
+  <div class="form-field">
+    <label for="promo-name">Nombre <span class="required">*</span></label>
+    <input pInputText id="promo-name" formControlName="name"
+      placeholder="Ej. Descuento convenio universitario" autofocus />
+    <small class="error" *ngIf="promotionForm.get('name')?.invalid && promotionForm.get('name')?.touched">
+      El nombre es requerido (mínimo 2 caracteres)
+    </small>
+  </div>
+
+  <!-- Descripción -->
+  <div class="form-field">
+    <label for="promo-description">Descripción</label>
+    <textarea pInputTextarea id="promo-description" formControlName="description" rows="2"
+      placeholder="Descripción opcional del descuento"></textarea>
+  </div>
+
+  <!-- Tipo de descuento -->
+  <div class="form-field">
+    <label for="promo-type">Tipo de descuento <span class="required">*</span></label>
+    <p-dropdown id="promo-type" [options]="typeOptions" formControlName="type"
+      optionLabel="label" optionValue="value"
+      styleClass="w-full" appendTo="body">
+    </p-dropdown>
+  </div>
+
+  <!-- Valor del descuento - Porcentaje -->
+  <div class="form-field" *ngIf="selectedType === 'porcentaje'">
+    <label for="promo-percent">Porcentaje de descuento <span class="required">*</span></label>
+    <div class="input-with-suffix">
+      <p-inputNumber id="promo-percent" formControlName="discountPercentage"
+        [min]="0" [max]="100" [maxFractionDigits]="2"
+        placeholder="Ej. 15" mode="decimal" locale="es-MX"
+        styleClass="w-full">
+      </p-inputNumber>
+      <span class="suffix">%</span>
+    </div>
+    <small class="error"
+      *ngIf="promotionForm.get('discountPercentage')?.invalid && promotionForm.get('discountPercentage')?.touched">
+      Ingrese un porcentaje entre 0 y 100
+    </small>
+  </div>
+
+  <!-- Valor del descuento - Monto fijo -->
+  <div class="form-field" *ngIf="selectedType === 'fijo'">
+    <label for="promo-amount">Monto fijo de descuento <span class="required">*</span></label>
+    <div class="input-with-prefix">
+      <span class="prefix">L</span>
+      <p-inputNumber id="promo-amount" formControlName="discountAmount"
+        [min]="0" [maxFractionDigits]="2"
+        placeholder="Ej. 50.00" mode="decimal" locale="es-MX"
+        styleClass="w-full">
+      </p-inputNumber>
+    </div>
+    <small class="error"
+      *ngIf="promotionForm.get('discountAmount')?.invalid && promotionForm.get('discountAmount')?.touched">
+      Ingrese un monto válido mayor a 0
+    </small>
+  </div>
+
+  <!-- Estado -->
+  <div class="form-field">
+    <label for="promo-status">Estado <span class="required">*</span></label>
+    <p-dropdown id="promo-status" [options]="statusOptions" formControlName="isActive"
+      optionLabel="label" optionValue="value"
+      styleClass="w-full" appendTo="body">
+    </p-dropdown>
+  </div>
+
+  <!-- Acciones -->
+  <div class="form-actions">
+    <button pButton type="button" label="Cancelar" class="p-button-outlined p-button-secondary"
+      (click)="onCancel()"></button>
+    <button pButton type="submit"
+      [label]="isEditMode ? 'Actualizar Descuento' : 'Guardar Descuento'"
+      [loading]="loading" class="p-button-primary"></button>
+  </div>
+
+</form>

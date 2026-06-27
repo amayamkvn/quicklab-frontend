@@ -1,0 +1,93 @@
+<div class="table-wrapper">
+    <p-table #dt [value]="data" [columns]="cols" [lazy]="lazy" (onLazyLoad)="onLazyLoad.emit($event)"
+        [paginator]="paginator" [rows]="rows" [totalRecords]="totalRecords === 0 ? 1 : totalRecords" [loading]="loading"
+        [rowsPerPageOptions]="[10, 25, 50]" [globalFilterFields]="globalFilterFields" styleClass="p-datatable-striped"
+        responsiveLayout="scroll" stateStorage="session" [stateKey]="stateKey">
+
+        <ng-template pTemplate="caption" *ngIf="!hideSearch">
+            <div class="flex justify-content-end align-items-center w-full">
+                <span class="p-input-icon-left">
+                    <i class="pi pi-search"></i>
+                    <input pInputText type="text" (input)="onFilter($event); dt.filterGlobal($any($event.target).value, 'contains')" [placeholder]="searchPlaceholder"
+                        class="w-full" />
+                </span>
+            </div>
+        </ng-template>
+
+        <ng-template pTemplate="header" let-columns>
+            <tr>
+                <th *ngFor="let col of columns" [pSortableColumn]="col.sortable ? col.field : null"
+                    [style.width]="col.width" [class]="getAlignClass(col.align)">
+                    {{col.header}}
+                    <p-sortIcon *ngIf="col.sortable" [field]="col.field"></p-sortIcon>
+                </th>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-rowData let-columns="columns">
+            <tr>
+                <td *ngFor="let col of columns" [class]="getAlignClass(col.align)">
+
+                    <!-- Text Type (Default) -->
+                    <span *ngIf="!col.type || col.type === 'text'">
+                        {{ resolveFieldData(rowData, col.field) }}
+                    </span>
+
+                    <!-- Date Type -->
+                    <span *ngIf="col.type === 'date'">
+                        {{ resolveFieldData(rowData, col.field) | date:'dd/MM/yyyy HH:mm' }}
+                    </span>
+
+                    <!-- Currency Type -->
+                    <span *ngIf="col.type === 'currency'">
+                        {{ resolveFieldData(rowData, col.field) | currency:'HNL':'L ' }}
+                    </span>
+
+                    <!-- Number Type -->
+                    <span *ngIf="col.type === 'number'">
+                        {{ resolveFieldData(rowData, col.field) | number:'1.0-0' }}
+                    </span>
+
+                    <!-- Percentage Type -->
+                    <span *ngIf="col.type === 'percentage'">
+                        {{ resolveFieldData(rowData, col.field) | number:'1.0-0' }}%
+                    </span>
+
+                    <!-- Boolean/Status Type -->
+                    <span *ngIf="col.type === 'boolean'">
+                        <p-tag [value]="resolveFieldData(rowData, col.field) ? 'Activo' : 'Inactivo'"
+                            [severity]="resolveFieldData(rowData, col.field) ? 'success' : 'danger'">
+                        </p-tag>
+                    </span>
+
+                    <!-- Custom Tag Type -->
+                    <span *ngIf="col.type === 'tag'">
+                        <p-tag
+                            [value]="col.tagConfig?.getLabel ? col.tagConfig.getLabel(resolveFieldData(rowData, col.field)) : resolveFieldData(rowData, col.field)"
+                            [severity]="col.tagConfig?.getSeverity ? col.tagConfig.getSeverity(resolveFieldData(rowData, col.field)) : 'info'">
+                        </p-tag>
+                    </span>
+
+                    <!-- Actions Type -->
+                    <div *ngIf="col.type === 'actions'" class="flex gap-2 justify-content-center">
+                        <button *ngFor="let action of actions" pButton [icon]="action.icon || ''"
+                            class="p-button-rounded p-button-text {{action.class}}"
+                            (click)="handleAction(action.action, rowData)" [pTooltip]="action.tooltip"
+                            tooltipPosition="top">
+                        </button>
+                    </div>
+
+                </td>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td [attr.colspan]="cols.length" class="text-center p-4">
+                    No se encontraron registros.
+                </td>
+            </tr>
+        </ng-template>
+
+    </p-table>
+</div>

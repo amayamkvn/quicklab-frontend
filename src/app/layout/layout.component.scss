@@ -1,0 +1,240 @@
+// Ensure Angular host element fills the full viewport
+:host {
+  display: block;
+  width: 100%;
+  height: 100vh;
+}
+
+// Layout Container
+.layout-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  position: relative;
+}
+
+// Sidebar
+.sidebar {
+  width: 280px;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+  flex-shrink: 0;
+  z-index: 1000; // Por encima del header del dashboard
+
+  // Logo
+  .sidebar-logo {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .logo-image {
+      max-width: 100%;
+      height: auto;
+      max-height: 73px;
+      object-fit: contain;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1f2937;
+    }
+  }
+
+  // Sidebar Section
+  .sidebar-section {
+    padding: 1.25rem 1.25rem 0.5rem;
+
+    .section-title {
+      margin: 0 0 0.75rem 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      i {
+        font-size: 0.875rem;
+      }
+    }
+
+    // Sidebar Menu
+    .sidebar-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+
+      .menu-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        color: #4b5563;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.15s ease-in-out;
+        cursor: pointer;
+
+        i {
+          font-size: 1.125rem;
+          color: #6b7280;
+          transition: color 0.15s;
+        }
+
+        &:hover {
+          background-color: #f3f4f6;
+          color: #1f2937;
+
+          i {
+            color: #3b7d9e;
+          }
+        }
+
+        &.active {
+          background-color: #eff6ff;
+          color: #3b7d9e;
+          font-weight: 600;
+
+          i {
+            color: #3b7d9e;
+          }
+        }
+      }
+    }
+
+    // Loading State
+    .menu-loading {
+      padding: 1rem;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background-color: #f9fafb;
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #3b7d9e 0%, #2563eb 100%);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.875rem;
+        flex-shrink: 0;
+      }
+
+      .user-info {
+        flex: 1;
+        min-width: 0;
+
+        .user-name {
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: #1f2937;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .user-role {
+          font-size: 0.75rem;
+          color: #6b7280;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+    }
+  }
+
+}
+
+// Main Content — scrollable area (sibling of .sidebar, NOT nested inside it)
+.main-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: #f5f7fa;
+  height: 100vh;
+  position: relative;
+  padding: 0 1.5rem 2.5rem 1.5rem;
+  box-sizing: border-box;
+  min-width: 0;
+
+  // Asegura que el contenido se quede detrás del header sticky
+  isolation: isolate;
+
+  // Cubrir el área superior para evitar que se vea contenido al hacer scroll
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 280px;
+    right: 0;
+    height: 1rem;
+    background-color: #f5f7fa;
+    z-index: 997;
+    pointer-events: none;
+  }
+
+  // Scrollbar styling
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+
+    &:hover {
+      background: #555;
+    }
+  }
+
+  // Responsive: adjust pseudo-element for mobile (no sidebar)
+  @media (max-width: 768px) {
+    &::before {
+      left: 0;
+    }
+  }
+}
+
+// Responsive Design  sidebar and main on mobile
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+
+    &.visible {
+      transform: translateX(0);
+    }
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+}

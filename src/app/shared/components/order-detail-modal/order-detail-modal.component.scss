@@ -1,0 +1,441 @@
+/* =====================================================
+   ORDER DETAIL MODAL — Bento Layout Redesign
+   ===================================================== */
+$surface-highest: #d9e4ea;
+$primary-dim: #235583;
+$on-surface-var: #566166;
+$on-background: #2a3439;
+$surface: #f7f9fb;
+$primary: #316190;
+$surface-high: #e1e9ee;
+$tertiary: #006b61;
+$error: #9f403d;
+$surface-lowest: #ffffff;
+$surface-container: #e8eff3;
+$surface-low: #f0f4f7;
+$outline: #717c82;
+$outline-var: #a9b4b9;
+
+// Chip Colors from Stitch template
+$on-error-container: #752121;
+$error-container: #fe8983;
+$on-secondary-container: #395663;
+$secondary-container: #c9e7f7;
+$on-tertiary-container: #005c53;
+$tertiary-container: #85f6e5;
+$on-primary-container: #225482;
+$primary-container: #d0e4ff;
+$success-container: #bbf7d0;
+$on-success-container: #166534;
+
+$font-headline: 'Manrope', sans-serif;
+$font-body: 'Inter', sans-serif;
+
+::ng-deep .naked-dialog {
+  .p-dialog-header {
+    display: none !important;
+  }
+  .p-dialog-content {
+    padding: 0 !important;
+    border-radius: 0.75rem !important;
+    overflow: hidden !important;
+  }
+}
+
+.stitch-detail-wrapper {
+  display: flex;
+  flex-direction: column;
+  background-color: $surface-lowest;
+  font-family: $font-body;
+  color: $on-background;
+  min-height: 500px;
+  max-height: 90vh; /* Prevents spanning off the window */
+  
+  // Header
+  .detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    height: 4rem;
+    background-color: $surface;
+    border-bottom: 1px solid $surface-container;
+    
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: $primary;
+      
+      .header-title {
+        font-family: $font-headline;
+        font-weight: 700;
+        font-size: 1.25rem;
+        letter-spacing: -0.025em;
+        margin: 0;
+      }
+    }
+    
+    .close-btn {
+      padding: 0.5rem;
+      border: none;
+      background: transparent;
+      color: $on-surface-var;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: background-color 0.2s;
+      
+      &:hover {
+        background-color: $surface-container;
+      }
+    }
+  }
+
+  // Scrollable Content Shell
+  .content-shell {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2rem;
+    background-color: $surface-low;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  // Common Section Badge
+  .section-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: $font-body;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $outline;
+    margin-bottom: 1rem;
+  }
+
+  // Bento Grid
+  .bento-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    
+    @media (min-width: 768px) {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+
+  // Cards
+  .patient-card, .status-card, .financial-card, .observations-card {
+    background-color: $surface-lowest;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  }
+
+  // Patient Info Card
+  .patient-card {
+    display: flex;
+    flex-direction: column;
+    
+    .patient-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-top: 0.5rem;
+      
+      .avatar-circle {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        background-color: $secondary-container;
+        color: $primary;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      .patient-details {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        
+        .patient-name {
+          font-size: 1.25rem;
+          font-weight: 700;
+          font-family: $font-headline;
+          margin: 0;
+          color: $on-background;
+        }
+        
+        .patient-meta-list {
+          display: flex;
+          flex-wrap: wrap;
+          column-gap: 1.5rem;
+          row-gap: 0.5rem;
+          
+          .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            color: $on-surface-var;
+            font-size: 0.875rem;
+            
+            .meta-icon {
+              font-size: 18px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Status Card
+  .status-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    
+    .status-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      
+      .status-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        
+        .status-label {
+          font-size: 0.875rem;
+          font-weight: 500;
+          color: $on-surface-var;
+        }
+        
+        .status-chip {
+          padding: 0.25rem 1rem;
+          border-radius: 9999px;
+          font-size: 0.75rem;
+          font-weight: 700;
+          line-height: normal;
+          
+          // Payment statuses
+          &.chip-payment-unpaid { background: $error-container; color: $on-error-container; }
+          &.chip-payment-partial { background: $secondary-container; color: $on-secondary-container; }
+          &.chip-payment-paid { background: $success-container; color: $on-success-container; }
+          
+          // Order statuses
+          &.chip-order-pending { background: $secondary-container; color: $on-secondary-container; }
+          &.chip-order-in_progress { background: $tertiary-container; color: $on-tertiary-container; }
+          &.chip-order-completed { background: $success-container; color: $on-success-container; }
+          &.chip-order-cancelled { background: $error-container; color: $on-error-container; }
+        }
+      }
+    }
+  }
+
+  // Financial Grid
+  .financial-card {
+    padding: 2rem;
+    
+    .financial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      
+      @media (min-width: 768px) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      
+      .finance-block {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        
+        &.border-left {
+          @media (min-width: 768px) {
+            border-left: 1px solid $surface-highest;
+            padding-left: 2rem;
+          }
+        }
+        
+        .finance-label {
+          font-size: 0.75rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+          color: $outline;
+          margin: 0;
+          
+          &.text-error {
+            color: $error;
+          }
+        }
+        
+        .finance-value {
+          font-size: 1.875rem;
+          font-weight: 800;
+          font-family: $font-headline;
+          margin: 0;
+          
+          &.total { color: $on-background; }
+          &.paid { color: $tertiary; }
+          &.pending { color: $error; }
+        }
+      }
+    }
+  }
+
+  // Exams Table
+  .exams-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    
+    .section-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      font-family: $font-headline;
+      color: $on-background;
+      margin: 0;
+      padding: 0 0.5rem;
+    }
+    
+    .table-container {
+      background-color: $surface-lowest;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      
+      .exams-table {
+        width: 100%;
+        text-align: left;
+        border-collapse: collapse;
+        
+        thead {
+          background-color: $surface-container;
+          
+          th {
+            padding: 1rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: $outline;
+            
+            &.text-right { text-align: right; }
+          }
+        }
+        
+        tbody {
+          tr {
+            transition: background-color 0.2s;
+            border-bottom: 1px solid $surface-low;
+            
+            &:last-child {
+              border-bottom: none;
+            }
+            
+            &:hover {
+              background-color: $surface-low;
+            }
+            
+            td {
+              padding: 1.25rem 1.5rem;
+            }
+            
+            .code-col {
+              font-weight: 500;
+              color: $primary;
+            }
+            
+            .name-col {
+              .exam-info {
+                display: flex;
+                flex-direction: column;
+                
+                .exam-name {
+                  font-weight: 700;
+                  color: $on-background;
+                }
+                
+                .exam-desc {
+                  font-size: 0.75rem;
+                  color: $on-surface-var;
+                  margin-top: 0.125rem;
+                }
+              }
+            }
+            
+            .price-col {
+              text-align: right;
+              font-weight: 700;
+              font-family: $font-headline;
+              color: $on-background;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .observations-text {
+    font-size: 0.875rem;
+    color: $on-surface-var;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  // Footer Actions
+  .detail-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 1.5rem;
+    background-color: $surface;
+    border-top: 1px solid $surface-container;
+    
+    .btn-close {
+      padding: 0.625rem 1.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: $primary;
+      background: transparent;
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      
+      &:hover {
+        background-color: $surface-container;
+      }
+    }
+  }
+}
+
+// Skeleton loading
+.skeleton-wrapper {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background-color: $surface-low;
+  border-radius: 0.75rem;
+
+  .skeleton-bento {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    
+    @media (min-width: 768px) {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+
+  ::ng-deep {
+    .sk-patient, .sk-status, .sk-financial, .sk-table {
+      border-radius: 0.75rem !important;
+    }
+  }
+}

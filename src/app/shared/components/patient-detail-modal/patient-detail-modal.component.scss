@@ -1,0 +1,272 @@
+/* =====================================================
+   PATIENT DETAIL MODAL — Bento Style UI
+   ===================================================== */
+$font-headline: 'Manrope', sans-serif;
+$font-body: 'Inter', sans-serif;
+
+// Colors
+$surface-lowest: #ffffff;
+$surface-low: #f0f4f7;
+$surface-container: #e8eff3;
+$on-surface: #2a3439;
+$on-surface-var: #566166;
+$primary: #316190;
+$primary-dim: #235583;
+$secondary-container: #c9e7f7;
+$on-secondary-container: #395663;
+$outline: #717c82;
+$outline-var: #a9b4b9;
+$error: #9f403d;
+
+::ng-deep .naked-dialog {
+  .p-dialog-header {
+    display: none !important;
+  }
+  .p-dialog-content {
+    padding: 0 !important;
+    border-radius: 0.75rem !important;
+    overflow: hidden !important;
+  }
+}
+
+.patient-modal-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: $surface-lowest;
+  font-family: $font-body;
+  color: $on-surface;
+  min-height: 400px;
+  max-height: 90vh; /* Prevents spanning off the window */
+  
+  &.empty-wrapper {
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+    
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: $on-surface-var;
+    }
+  }
+
+  // Close Button Absolute
+  .btn-close-absolute {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    padding: 0.5rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: $on-surface-var;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    font-size: 1.25rem;
+
+    &:hover {
+      background-color: $surface-container;
+      color: $on-surface;
+    }
+  }
+
+  // Hero Section
+  .modal-hero {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2.5rem;
+    background-color: $surface-lowest;
+    
+    .avatar-circle {
+      width: 5rem;
+      height: 5rem;
+      border-radius: 50%;
+      background-color: $secondary-container;
+      color: $on-secondary-container;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      .avatar-icon {
+        font-size: 2.25rem;
+      }
+    }
+    
+    .hero-info {
+      flex: 1;
+      
+      .name-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        
+        .hero-name {
+          font-size: 1.875rem;
+          font-weight: 800;
+          letter-spacing: -0.025em;
+          font-family: $font-headline;
+          color: $on-surface;
+          margin: 0;
+          line-height: 1.2;
+        }
+        
+        ::ng-deep .status-tag {
+          font-size: 0.7rem;
+          padding: 0.15rem 0.6rem;
+        }
+      }
+      
+      .hero-id {
+        font-size: 0.875rem;
+        font-family: $font-body;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        color: $primary;
+        margin: 0.25rem 0 0 0;
+      }
+    }
+  }
+
+  // Content Canvas
+  .modal-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 2.5rem 2.5rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  // Information Sections
+  .info-section {
+    .section-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      font-family: $font-body;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: $outline;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-grid {
+      display: grid;
+      gap: 2rem;
+      
+      &.cols-3 {
+        grid-template-columns: 1fr;
+        @media (min-width: 640px) { grid-template-columns: repeat(3, 1fr); }
+      }
+      
+      &.cols-2 {
+        grid-template-columns: 1fr;
+        @media (min-width: 640px) { grid-template-columns: repeat(2, 1fr); }
+      }
+      
+      .info-block {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        
+        &.full-width {
+          grid-column: 1 / -1;
+        }
+        
+        .info-label {
+          font-size: 0.75rem;
+          font-family: $font-body;
+          color: $on-surface-var;
+          margin: 0;
+        }
+        
+        .info-value {
+          font-size: 1.15rem;
+          font-family: $font-headline;
+          font-weight: 600;
+          color: $on-surface;
+          margin: 0;
+        }
+        
+        .info-value-with-icon {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          color: $on-surface;
+          
+          &.align-top {
+            align-items: flex-start;
+          }
+          
+          p {
+            font-size: 1rem;
+            font-family: $font-headline;
+            font-weight: 600;
+            margin: 0;
+            line-height: 1.5;
+            
+            &.email-link {
+              text-decoration: underline;
+              text-decoration-color: rgba($primary, 0.4);
+              text-underline-offset: 4px;
+            }
+          }
+          
+          .icon-primary {
+            color: $primary;
+            font-size: 1.125rem;
+          }
+          
+          .text-error {
+            color: $error;
+          }
+        }
+      }
+    }
+  }
+
+  // Footer Section
+  .modal-footer {
+    background-color: $surface-low;
+    padding: 1.25rem 2.5rem;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    
+    .footer-history {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: $outline-var;
+      
+      i {
+        font-size: 1rem;
+      }
+      
+      p {
+        font-size: 0.75rem;
+        font-family: $font-body;
+        font-style: italic;
+        letter-spacing: -0.025em;
+        margin: 0;
+      }
+    }
+  }
+}
+
+// Skeleton Wrapper
+.skeleton-wrapper {
+  padding: 2.5rem;
+  
+  .sk-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+}

@@ -1,0 +1,69 @@
+<form [formGroup]="orderForm" (ngSubmit)="onSubmit()" class="modal-form">
+
+    <!-- Sección: Datos de la Orden -->
+    <div class="form-section-title">Datos de la Orden</div>
+
+    <div class="form-field">
+        <label for="patient">Paciente <span class="required">*</span></label>
+        <p-autoComplete id="patient" formControlName="patient" [suggestions]="filteredPatients"
+            (completeMethod)="filterPatients($event)" field="firstName" appendTo="body" [forceSelection]="true"
+            placeholder="Buscar por nombre o documento..." styleClass="w-full">
+            <ng-template let-patient pTemplate="item">
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                    <span style="font-weight: 600; font-size: 0.9rem; color: #1e293b;">{{ patient.firstName }} {{ patient.lastName }}</span>
+                    <span style="font-size: 0.78rem; color: #94a3b8;">ID: {{ patient.documentNumber }}</span>
+                </div>
+            </ng-template>
+        </p-autoComplete>
+        <small class="error" *ngIf="orderForm.get('patient')?.invalid && orderForm.get('patient')?.touched">
+            Debe seleccionar un paciente registrado
+        </small>
+    </div>
+
+    <!-- Sección: Exámenes -->
+    <div class="form-section-title">Exámenes</div>
+
+    <div class="form-field">
+        <label>Agregar Examen <span class="required">*</span></label>
+        <p-dropdown [options]="availableExams" [(ngModel)]="currentSelectedExam" [ngModelOptions]="{standalone: true}"
+            optionLabel="name" appendTo="body" placeholder="Buscar y seleccionar examen..."
+            (onChange)="addExam($event.value)" styleClass="w-full" [filter]="true" filterBy="name">
+            <ng-template let-exam pTemplate="item">
+                <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; min-width: 300px;">
+                    <span>{{ exam.name }}</span>
+                    <span style="color: #64748b; font-size: 0.85rem; font-weight: 600; white-space: nowrap;">{{ exam.price | currency:'HNL':'L ' }}</span>
+                </div>
+            </ng-template>
+        </p-dropdown>
+    </div>
+
+    <!-- Lista de exámenes seleccionados -->
+    <div class="selected-exams" *ngIf="selectedExams.length > 0">
+        <div class="exam-item" *ngFor="let exam of selectedExams">
+            <div class="exam-info">
+                <span class="exam-name">{{ exam.name }}</span>
+                <span class="exam-price">{{ exam.price | currency:'HNL':'L ' }}</span>
+            </div>
+            <button pButton type="button" icon="pi pi-times"
+                class="p-button-rounded p-button-text p-button-danger p-button-sm" (click)="removeExam(exam)"></button>
+        </div>
+        <div class="exam-total">
+            <span>Total:</span>
+            <strong>{{ totalAmount | currency:'HNL':'L ' }}</strong>
+        </div>
+    </div>
+
+    <div class="form-field">
+        <label for="observations">Observaciones</label>
+        <textarea pInputTextarea id="observations" formControlName="observations" rows="3"
+            placeholder="Síntomas, indicaciones médicas, anotaciones..."></textarea>
+    </div>
+
+    <!-- Acciones -->
+    <div class="form-actions">
+        <button pButton type="button" label="Cancelar" class="p-button-outlined p-button-secondary"
+            (click)="onCancel()"></button>
+        <button pButton type="submit" label="Crear Orden" [loading]="loading" class="p-button-primary"></button>
+    </div>
+
+</form>

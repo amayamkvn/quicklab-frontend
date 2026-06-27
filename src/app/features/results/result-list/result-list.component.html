@@ -1,0 +1,27 @@
+<div class="page-container" style="padding-top: 190px;">
+    <p-toast></p-toast>
+    <p-confirmDialog></p-confirmDialog>
+
+    <app-page-header title="Bandeja de Resultados" subtitle="Gestión general de resultados del laboratorio">
+    </app-page-header>
+
+    <main class="tray-wrapper">
+        <div class="tray-top-content">
+            <nav class="tray-tabs" style="border-bottom: none; padding-bottom: 1rem; align-items: center;">
+                <span class="p-input-icon-left" style="width: 300px;">
+                    <i class="pi pi-search"></i>
+                    <input pInputText type="text" (input)="onGlobalFilter($any($event.target).value)" 
+                           placeholder="Nombre del paciente..." class="w-full" />
+                </span>
+                <span class="tray-spacer"></span>
+            </nav>
+        </div>
+        <div class="table-container">
+            <app-data-table [data]="results" [cols]="cols" [loading]="loading" [totalRecords]="totalRecords"
+                [rows]="pageSize" [actions]="actions" (onLazyLoad)="onPageChange($event)"
+                (onAction)="onTableAction($event)"
+                [hideSearch]="true">
+            </app-data-table>
+        </div>
+    </main>
+</div>
